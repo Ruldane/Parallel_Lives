@@ -1,0 +1,107 @@
+.same-minute {
+  padding: clamp(64px, 9vw, 130px) var(--gutter);
+  background: var(--leaf);
+}
+.same-minute .lead {
+  margin: 14px 0 36px;
+}
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--ink);
+  background: linear-gradient(90deg, var(--a-tint) var(--at), var(--b-tint) var(--at));
+}
+.leaf {
+  display: grid;
+  align-content: start;
+  gap: 1em;
+  padding: clamp(26px, 4vw, 60px);
+  font: 400 clamp(17px, 1.4vw, 20px) / 1.65 var(--read);
+}
+.leaf > p {
+  max-width: 32em;
+}
+.leaf-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 18px;
+  font: 600 34px/1.05 var(--serif);
+  overflow-wrap: anywhere;
+}
+.leaf-name span {
+  font-size: 23px;
+}
+/* Each half is hidden by the seam once it passes over it. */
+.stage .side-A {
+  clip-path: inset(0 calc(100% - var(--at) * 2) 0 0);
+}
+.stage .side-B {
+  clip-path: inset(0 0 0 calc(var(--at) * 2 - 100%));
+}
+.stage-seam {
+  position: absolute;
+  inset: 0 auto 0 var(--at);
+  width: 0;
+  border-left: 3px solid var(--brass);
+  translate: -1.5px 0;
+}
+.stage-seam i {
+  position: absolute;
+  top: 50%;
+  left: -1.5px;
+  width: 46px;
+  height: 46px;
+  translate: -50% -50%;
+  border: 3px solid var(--brass);
+  border-radius: 50%;
+  background: var(--leaf);
+}
+.stage-seam i::before {
+  content: "";
+  position: absolute;
+  inset: 13px 11px;
+  border-inline: 3px solid var(--brass);
+}
+.stage input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.stage:has(input:focus-visible) .stage-seam i {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.verdict {
+  margin-top: 26px;
+  font: 600 clamp(24px, 2.5vw, 36px) / 1.15 var(--serif);
+  min-height: 2.3em;
+}
+
+@media (max-width: 860px) {
+  .stage {
+    grid-template-columns: 1fr;
+    background: none;
+    gap: 4px;
+  }
+  .stage .leaf {
+    clip-path: none;
+  }
+  .stage .side-A {
+    background: var(--a-tint);
+  }
+  .stage .side-B {
+    background: var(--b-tint);
+  }
+  .stage-seam,
+  .stage input {
+    display: none;
+  }
+}

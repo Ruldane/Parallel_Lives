@@ -1,0 +1,141 @@
+.cover {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 0.68;
+  color: var(--foil);
+  padding: 5.5% 5.2% 5.5% 8%;
+  background:
+    repeating-linear-gradient(40deg, #fcf8aa07 0, transparent 1px, transparent 3px),
+    linear-gradient(123deg, #ffffff10, transparent 50%, #08040740), var(--cover);
+  box-shadow:
+    0 2px 0 #251710,
+    2px 6px 0 #e9e2d3,
+    4px 8px 0 var(--cover),
+    6px 18px 26px #1b1a2233,
+    inset 2px 1px 3px #ffffff42;
+  border-radius: 3px 6px 4px 3px;
+  isolation: isolate;
+}
+.cover:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8%;
+  background: linear-gradient(90deg, #ffffff1a, #0003 12%, #ffffff12 45%, #0007 65%, transparent 89%);
+}
+.gilding {
+  position: absolute;
+  inset: 4% 5% 4% 8%;
+  border: 1px solid;
+  outline: 1px solid;
+  outline-offset: -1.6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  text-align: center;
+  padding: 4cqw 3cqw;
+}
+.folio,
+.volume {
+  font: 500 3.2cqw var(--sans);
+  letter-spacing: 0.18em;
+}
+.stamp {
+  width: 82%;
+  display: flex;
+}
+.stamp svg {
+  width: 100%;
+}
+.title {
+  font: 600 12.1cqw/0.94 var(--serif);
+  text-wrap: balance;
+  letter-spacing: -0.036em;
+  padding: 0 1cqw;
+}
+.title.long {
+  font-size: 9.6cqw;
+}
+.narrator {
+  font: italic 600 8cqw/1 var(--serif);
+  overflow-wrap: anywhere;
+  max-width: 95%;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-size: 4cqw;
+}
+.line i {
+  width: 14cqw;
+  height: 1px;
+  background: currentColor;
+}
+.theme1 .title {
+  order: -1;
+  font-style: italic;
+}
+.theme1 .folio {
+  display: none;
+}
+.theme2 .gilding {
+  outline: 0;
+  align-items: start;
+  text-align: left;
+  padding: 6cqw;
+}
+.theme2 .title,
+.theme3 .title {
+  font: 400 12cqw/0.96 var(--loud);
+  letter-spacing: 0;
+}
+.theme3 .gilding {
+  border: none;
+  outline: 0;
+}
+.theme3 .title {
+  order: -1;
+}
+.theme4 .gilding {
+  border-radius: 49cqw 49cqw 2px 2px;
+  padding-top: 16cqw;
+}
+.theme4 .folio {
+  display: none;
+}
+.theme5 .gilding {
+  border: 2px dashed;
+  outline: none;
+}
+.theme5 .title {
+  font: 600 12cqw/0.93 var(--hand);
+}
+.theme6 .line,
+.theme8 .line {
+  display: none;
+}
+.theme6 .title {
+  order: -1;
+  font-variant: small-caps;
+}
+.theme7 .gilding {
+  border-radius: 50% 50% 0 0/19% 19% 0 0;
+}
+.theme7 .folio {
+  display: none;
+}
+.theme8 .title {
+  font: 400 8cqw/1 var(--mono);
+}
+.theme8 .gilding {
+  outline: none;
+  border-block-width: 4cqw;
+}
+.theme9 .title {
+  font: 600 12cqw/0.98 var(--hand);
+}
+.theme9 .stamp {
+  transform: rotate(-8deg);
+}

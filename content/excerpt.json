@@ -1,0 +1,29 @@
+{
+  "titles": [
+    ["Le premier regard", "Le ruban défait"],
+    ["Le présage", "Le prix du sort"],
+    ["Ma déposition", "Le détail omis"],
+    ["Carnet de mission", "Message reçu"],
+    ["En mer", "À terre"],
+    ["Ma version, évidemment", "La vraie catastrophe"],
+    ["Ce que je croyais savoir", "Le détail de famille"],
+    ["Le premier signe", "De l’autre côté"],
+    ["Hier, peut-être", "Demain, déjà"],
+    ["Ma découverte", "Mon secret"]
+  ],
+  "A": [
+    "À {place}, {b} m’avait un jour glissé ces mots, presque en passant.",
+    { "quote": "phrase" },
+    "{tale}",
+    "Il me restait une chose à vérifier. Au dos de notre vieille photo, je reconnaissais mon écriture.",
+    { "quote": "memory" },
+    "J’ai retourné la photo. Qu’avait donc vu {b}, ce jour-là, derrière mon épaule ?"
+  ],
+  "B": [
+    "Si {place} avait tenu dans une poche, j’aurais emporté cet endroit partout avec moi. À défaut, j’avais gardé ces quelques mots de {a}.",
+    { "quote": "memory" },
+    "{tale}",
+    "En marge, j’ai ajouté notre phrase. La seule que {a} saurait lire comme une réponse.",
+    { "quote": "phrase" }
+  ]
+}

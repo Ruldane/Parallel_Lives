@@ -1,0 +1,1 @@
+Corrige uniquement les passages signalés de ce livre. Garde tout le reste au mot près. Le dossier contient tout ce que ce narrateur sait. Un passage signalé comme secret emploie une information qu’il ne possède pas : retire-la sans l’expliquer. Renvoie toutes les scènes du livre, corrigées.

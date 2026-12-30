@@ -1,0 +1,127 @@
+.print-sheet {
+  display: none;
+}
+.print-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  padding: 18px var(--gutter);
+  background: var(--leaf);
+}
+.print-bar select {
+  min-height: 48px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  background: var(--leaf);
+  color: var(--ink);
+  font: 500 18px var(--sans);
+}
+@page {
+  size: A5;
+  margin: 0;
+}
+@media print {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #root {
+    display: none;
+  }
+  .print-sheet {
+    display: block;
+    width: 148mm;
+  }
+  .print-sheet .page,
+  .print-sheet .printed-cover,
+  .print-sheet .coda {
+    break-after: page;
+  }
+  .print-sheet > :last-child:is(.coda),
+  .print-sheet > :last-child > .page:last-child {
+    break-after: auto;
+  }
+  .printed-cover {
+    width: 148mm;
+    height: 209.8mm;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .printed-cover .cover {
+    width: 148mm;
+    height: 209.8mm;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .print-sheet .page {
+    min-height: 209.8mm;
+    padding: 16mm 15mm 14mm;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .print-sheet .page h2 {
+    font-size: 25pt;
+    break-after: avoid;
+  }
+  .print-sheet .prose {
+    margin-top: 7mm;
+    max-width: none;
+    font-size: 10.4pt;
+    line-height: 1.5;
+    gap: 0.75em;
+  }
+  .print-sheet .prose p,
+  .print-sheet .own-words,
+  .print-sheet .torn-half {
+    break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+  .print-sheet .clock svg {
+    width: 34mm;
+  }
+  .print-sheet .clocks header {
+    gap: 5mm;
+  }
+  .print-sheet .clock figcaption {
+    font-size: 9.5pt;
+  }
+  .print-sheet .clock strong {
+    font-size: 15pt;
+  }
+  .print-sheet .page.half-A {
+    padding-right: 24mm;
+  }
+  .print-sheet .page.half-B {
+    padding-left: 24mm;
+  }
+  .print-sheet .bag .prose {
+    font-size: 10pt;
+  }
+  .print-sheet .torn-half {
+    font-size: 40pt;
+  }
+  .print-sheet .page .torn-half.half-A {
+    margin-right: -16mm;
+  }
+  .print-sheet .page .torn-half.half-B {
+    margin-left: -16mm;
+  }
+  .print-sheet .coda {
+    width: 148mm;
+    min-height: 209mm;
+    margin: 0;
+    padding: 18mm 14mm;
+    align-content: center;
+    font-size: 19pt;
+  }
+}

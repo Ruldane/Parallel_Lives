@@ -1,0 +1,133 @@
+name: parallel-lives
+
+x-server: &server
+  build: { context: ., dockerfile: infra/docker/server.Dockerfile, target: runtime }
+  image: parallel-lives-server
+  read_only: true
+  tmpfs: [/tmp]
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+
+x-database: &database
+  image: postgres:17-alpine
+  environment: { POSTGRES_USER: parallel, POSTGRES_PASSWORD: parallel, POSTGRES_DB: parallel }
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U parallel -h 127.0.0.1"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+services:
+  web:
+    build: { context: ., dockerfile: infra/docker/web.Dockerfile, target: runtime }
+    ports: ["127.0.0.1:${WEB_PORT:-4370}:8080"]
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    depends_on: { api: { condition: service_healthy } }
+
+  api:
+    <<: *server
+    environment:
+      DISCOVERY_URL: ${DISCOVERY_URL:-http://discovery:8090/find}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  mcp:
+    <<: *server
+    command: ["python", "-m", "parallel.mcp_server"]
+    ports: ["127.0.0.1:${MCP_PORT:-4372}:8000"]
+    environment:
+      PUBLIC_URL: http://localhost:${WEB_PORT:-4370}
+      MCP_ALLOWED_HOSTS: "localhost:*,127.0.0.1:*,mcp:8000"
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  # The only service that receives a model credential.
+  worker:
+    <<: *server
+    build: { context: ., dockerfile: infra/docker/server.Dockerfile, target: worker }
+    image: parallel-lives-worker
+    tmpfs: [/tmp, "/home/app:uid=10001,gid=10001"]
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-6}
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      CLAUDE_CODE_MODEL: ${CLAUDE_CODE_MODEL:-opus}
+      ENABLE_REHEARSAL: ${ENABLE_REHEARSAL:-true}
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  migrate:
+    <<: *server
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    depends_on: { db: { condition: service_healthy } }
+
+  # No published port. Only the services of this project can reach it.
+  db:
+    <<: *database
+    volumes: ["database:/var/lib/postgresql/data"]
+    restart: unless-stopped
+
+  discovery:
+    profiles: [discovery]
+    build: { context: ., dockerfile: infra/docker/discovery.Dockerfile }
+    read_only: true
+    tmpfs: [/tmp]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8090/health', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  dev:
+    profiles: [dev]
+    build: { context: ., dockerfile: infra/docker/web.Dockerfile, target: dev }
+    ports: ["127.0.0.1:${DEV_PORT:-4371}:5173"]
+    environment: { API_URL: "http://api:8000" }
+    volumes:
+      - ./apps/web/src:/app/apps/web/src:ro
+      - ./content:/app/content:ro
+    depends_on: { api: { condition: service_healthy } }
+
+  test-server:
+    profiles: [qa]
+    build: { context: ., dockerfile: infra/docker/server.Dockerfile, target: tests }
+    environment: { DATABASE_URL: "postgresql+psycopg://parallel:parallel@test-db:5432/parallel" }
+    depends_on: { test-db: { condition: service_healthy } }
+
+  # The tests empty their tables, so they never touch the real database.
+  test-db:
+    <<: *database
+    profiles: [qa]
+    tmpfs: [/var/lib/postgresql/data]
+
+  test-web:
+    profiles: [qa]
+    build: { context: ., dockerfile: infra/docker/web.Dockerfile, target: tests }
+    network_mode: none
+
+  test-browser:
+    profiles: [qa]
+    build: { context: ., dockerfile: infra/docker/browser.Dockerfile }
+    # Shares the address of the web container, so the browser sees localhost, a secure origin.
+    network_mode: "service:web"
+    environment: { SITE: "http://localhost:8080", MCP: "http://mcp:8000/mcp" }
+    volumes: ["./exports:/out", "./dist:/offline:ro"]
+    shm_size: 1gb
+    depends_on: [web, worker, mcp]
+
+  print:
+    profiles: [print]
+    build: { context: ., dockerfile: infra/docker/browser.Dockerfile }
+    command: ["python", "print_sample.py"]
+    network_mode: none
+    volumes: ["./exports:/out", "./dist:/offline:ro"]
+    shm_size: 1gb
+
+volumes:
+  database:

@@ -1,0 +1,120 @@
+.big {
+  font-size: clamp(42px, 6vw, 88px);
+}
+.together-title {
+  padding: 24px var(--gutter);
+  text-align: center;
+}
+.readers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.reader-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: start;
+  gap: 26px;
+  min-width: 0;
+  padding: clamp(20px, 3vw, 36px);
+}
+.reader-card > div:last-child {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+.reader-card .copy {
+  width: 100%;
+}
+.reader-card .copy-row {
+  flex-wrap: wrap;
+}
+.reader-card .copy-row input {
+  flex-basis: 100%;
+}
+.reader-card.side-A {
+  color: var(--a-ink);
+  background: var(--a-tint);
+}
+.reader-card.side-B {
+  color: var(--b-ink);
+  background: var(--b-tint);
+}
+.reader-card h2 {
+  font-size: 40px;
+  overflow-wrap: anywhere;
+}
+.ending {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.invitation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: calc(100dvh - 90px);
+}
+.invitation .cover {
+  width: min(38vw, 48vh, 420px);
+}
+.invitation > div:last-child {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  padding: 24px clamp(24px, 5vw, 90px);
+}
+.invitation h1 {
+  overflow-wrap: anywhere;
+}
+.invitation.side-A .cover {
+  justify-self: end;
+}
+.invitation.side-B .cover {
+  order: 1;
+}
+.invitation.side-B {
+  color: var(--b-ink);
+}
+.invitation.side-A {
+  color: var(--a-ink);
+}
+.invitation.side-A > div:last-child {
+  color: var(--ink);
+}
+@media (max-width: 860px) {
+  .readers {
+    grid-template-columns: 1fr;
+  }
+  .reader-card {
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
+  }
+  .copy-row {
+    flex-wrap: wrap;
+  }
+  .copy-row input {
+    flex-basis: 100%;
+  }
+  .invitation {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 10px;
+    padding-bottom: 40px;
+  }
+  .invitation .cover {
+    width: min(50vw, 260px);
+    margin: 10px 24px;
+  }
+  .invitation.side-A .cover {
+    justify-self: start;
+  }
+  .invitation.side-B .cover {
+    order: 0;
+    justify-self: end;
+  }
+  .invitation > div:last-child {
+    background: var(--leaf);
+    padding-block: 28px;
+  }
+}

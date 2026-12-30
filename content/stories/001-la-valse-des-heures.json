@@ -1,0 +1,136 @@
+{
+  "id": 1,
+  "collection": 0,
+  "title": "La Valse des heures",
+  "event": "À onze heures, au bal de la gare, une main arrête la grande horloge.",
+  "presentation": "clocks",
+  "scenes": [
+    {
+      "A": {
+        "time": "22:50",
+        "title": "Le billet bleu",
+        "blocks": [
+          "À la gare de {place}, en ce dernier soir de décembre 1897, on avait repoussé les bancs contre les murs et répandu de la sciure sur le marbre. Des couples valsaient à l’endroit précis où, chaque lundi, des voyageurs se querellaient pour leurs bagages.",
+          "Mon train partait à onze heures quatre. Je tenais le billet entre deux doigts, au fond de mon gant, quand {b} a traversé la salle. Je savais déjà par cœur la phrase que j’allais entendre.",
+          { "quote": "phrase" },
+          "Pendant des années, ce fut notre manière de nous dire au revoir sans en avoir l’air. À présent, ces quelques mots avaient la cruauté d’une habitude.",
+          "— Une dernière danse ? ai-je demandé.",
+          "J’aurais préféré en demander mille. Mais les gens raisonnables comptent leurs minutes, et je tenais encore à passer pour quelqu’un de raisonnable."
+        ]
+      },
+      "B": {
+        "time": "22:30",
+        "title": "Le prix de quatre minutes",
+        "blocks": [
+          "À dix heures et demie, l’horloger de {place} m’a expliqué qu’on pouvait arrêter l’horloge du bal, mais jamais celle des chemins de fer. J’ai répondu que c’était précisément ce que je lui demandais.",
+          "En échange du dérangement, il a accepté ma montre. J’ai gardé la chaîne. C’était un cadeau de {a}.",
+          "Le train partirait à onze heures quatre. Il fallait que {a} garde le choix de le prendre. Il fallait aussi que le bal, dont la dernière valse s’achevait au coup de onze heures, dure assez longtemps pour me permettre de revenir.",
+          "Dans mon empressement, j’avais oublié de préparer une entrée en matière. Quand j’ai vu le gant refermé sur le billet bleu, j’ai répété notre vieille phrase.",
+          { "quote": "phrase" },
+          "Je voulais dire, pour une fois, que rien ne nous obligeait à nous quitter."
+        ]
+      }
+    },
+    {
+      "A": {
+        "time": "23:00",
+        "title": "L’heure immobile",
+        "blocks": [
+          "À onze heures, {b} a lâché ma main. Dans le même instant, la grande aiguille s’est arrêtée tout en haut du cadran. J’ai eu le temps de voir un pan de manteau disparaître derrière les portes du quai.",
+          "Un violon a manqué une note. Le reste de la salle a continué de tourner.",
+          "J’ai pensé à ce souvenir que nous racontions toujours différemment. Je l’avais même recopié dans mon carnet, de peur qu’un jour ta version finisse par remplacer la mienne.",
+          { "quote": "memory" },
+          "Je me rappelais surtout avoir eu froid aux mains. Et puis, tout à coup, ne plus avoir eu froid du tout.",
+          "À la première sonnerie du départ, j’ai porté les doigts à mon gant. Le billet y était encore. J’ai rejoint le quai en me promettant de ne pas courir."
+        ]
+      },
+      "B": {
+        "time": "23:00",
+        "title": "Ce que j’avais gardé",
+        "blocks": [
+          "À onze heures, j’ai lâché la main de {a}. Au-dessus de l’orchestre, la grande aiguille s’est immobilisée. L’horloger a glissé la tête hors de sa trappe et m’a adressé un clin d’œil scandaleusement visible.",
+          "J’ai franchi les portes du quai. Au fourgon, le bagagiste m’a demandé de reconnaître la malle. Brune, avec un coin un peu brûlé et cette étiquette sur laquelle j’aurais pu réciter chaque mot.",
+          { "quote": "memory" },
+          "Nous avions écrit ces mots un jour de grand froid. {a} se rappelait les mains glacées. Moi, je me souvenais d’avoir jeté mes gants sous un banc pour avoir le droit de lui prendre les doigts.",
+          "Le bagagiste a dénoué l’étiquette. J’en ai demandé une neuve. Je voulais qu’on puisse encore changer la destination."
+        ]
+      }
+    },
+    {
+      "A": {
+        "time": "23:04",
+        "title": "La consigne",
+        "blocks": [
+          "Ma malle m’attendait devant le fourgon. Sur le cuir brun, une étiquette neuve avait été nouée de travers. Elle était vierge.",
+          "— Si tu veux monter, je te la porte, a dit {b}. Si tu restes, je te la porte aussi.",
+          "Le chef de gare a sifflé. J’ai défait le nœud de l’étiquette, posé le carton sur la malle et sorti mon crayon. Il y avait une ligne pour le nom, une pour la destination.",
+          "Sur la première, j’ai inscrit nos deux prénoms. Sur la seconde, j’ai dessiné une flèche vers le buffet de la gare.",
+          "Le dernier wagon s’éloignait déjà lorsque j’ai remarqué un drôle de détail. À la boutonnière de {b}, une chaîne en argent se balançait dans le vide."
+        ]
+      },
+      "B": {
+        "time": "23:04",
+        "title": "La flèche",
+        "blocks": [
+          "J’avais préparé un discours de vingt lignes. Sur le quai, il s’est réduit à une offre de service concernant une malle de trente kilos.",
+          "Puis {a} a dessiné cette flèche. Je n’avais jamais rien vu de plus beau.",
+          "Le train est parti à l’heure. Les portes du buffet étaient fermées. On nous avait pourtant laissé, sur le seuil, deux tasses fumantes et un sucrier sans couvercle.",
+          "À travers les vitres, je voyais l’horloger lutter contre le mécanisme. Il lui restait à rendre quatre minutes à la ville. Nous en avons profité pour finir notre danse.",
+          "Quand le violon s’est tu, {a} a pris ma chaîne d’argent. À la place de la montre, nous y avons suspendu la petite étiquette, pliée en quatre."
+        ]
+      }
+    }
+  ],
+  "coda": [
+    "La gare possédait deux horloges.",
+    "L’une avait laissé partir le train.",
+    "L’autre avait donné à {a} et {b} le temps de choisir."
+  ],
+  "canon": {
+    "facts": [
+      {
+        "id": "clockmaker",
+        "owner": "B",
+        "text": "B a demandé à l’horloger d’arrêter l’horloge du bal et l’a payé avec sa montre.",
+        "tells": ["horloger", "sa montre", "la montre", "payé"]
+      },
+      {
+        "id": "ticket_kept",
+        "owner": "A",
+        "text": "Sur le quai, A avait encore son billet dans son gant et se promettait de ne pas courir.",
+        "tells": ["me promettant de ne pas courir", "le billet y était encore", "se promettait de ne pas courir"]
+      }
+    ],
+    "objects": [
+      { "name": "la montre", "holders": [{ "time": "22:00", "holder": "B" }, { "time": "22:30", "holder": "l’horloger" }] },
+      { "name": "la chaîne d’argent", "holders": [{ "time": "22:00", "holder": "B" }, { "time": "23:08", "holder": "A" }] },
+      { "name": "le billet bleu", "holders": [{ "time": "22:50", "holder": "A" }] }
+    ],
+    "clocks": [
+      { "name": "Horloge du bal", "seen_by": "A", "stops_at": "23:00" },
+      { "name": "Horloge des chemins de fer", "seen_by": "B" }
+    ],
+    "rules": [
+      {
+        "id": "train_on_time",
+        "text": "Le train part à 23 h 04 selon l’horloge des chemins de fer. Personne ne le retient.",
+        "forbidden": [
+          "le train a attendu",
+          "le train attendait",
+          "le train nous a attendus",
+          "retenu le train",
+          "retardé le train",
+          "retarder le train",
+          "le train est parti en retard",
+          "arrêté l’horloge des chemins de fer",
+          "arrêté l’horloge du quai"
+        ]
+      }
+    ],
+    "anchors": [
+      { "coda": "deux horloges", "A": "la grande aiguille s’est arrêtée", "B": "jamais celle des chemins de fer" },
+      { "coda": "le temps de choisir", "A": "le billet y était encore", "B": "garde le choix" }
+    ],
+    "shared": { "scene": 2, "A": "a lâché ma main", "B": "j’ai lâché la main" }
+  }
+}

@@ -1,0 +1,82 @@
+.fold {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(90deg, var(--a-tint) var(--seam), var(--b-tint) var(--seam));
+  transition: --seam var(--fold-speed);
+  isolation: isolate;
+}
+.fold::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 var(--seam);
+  border-left: 2px solid var(--brass);
+  translate: -1px 0;
+}
+.seam-hidden {
+  background: var(--leaf);
+}
+.seam-hidden::before {
+  display: none;
+}
+.seam-waiting::before {
+  border-left-style: dashed;
+}
+.seam-joined::before {
+  border-left-width: 4px;
+  translate: -2px 0;
+}
+main {
+  flex: 1;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px var(--gutter);
+  min-height: 60px;
+}
+.fold:not([data-seam="50"]) .header,
+.fold:not([data-seam="50"]) .preview-bar {
+  background: var(--leaf);
+}
+.header.quiet,
+.wordmark {
+  font: 600 24px/1 var(--serif);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.header nav {
+  display: flex;
+  gap: clamp(14px, 3vw, 34px);
+}
+.header nav a {
+  text-decoration: none;
+  padding: 10px 0;
+  white-space: nowrap;
+}
+.header nav a:hover,
+.header nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 860px) {
+  .header,
+  .preview-bar {
+    background: var(--leaf);
+  }
+}
+@media (max-width: 480px) {
+  .header {
+    padding-block: 8px;
+  }
+  .header nav {
+    font-size: 16px;
+  }
+  .wordmark {
+    font-size: 20px;
+  }
+}

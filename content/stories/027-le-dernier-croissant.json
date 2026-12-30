@@ -1,0 +1,132 @@
+{
+  "id": 27,
+  "collection": 5,
+  "title": "Le Dernier Croissant",
+  "event": "À la boulangerie, deux mains saisissent le même sachet.",
+  "presentation": "bag",
+  "scenes": [
+    {
+      "A": {
+        "time": "07:58",
+        "title": "La moitié la plus grande",
+        "mark": "1 croissant",
+        "blocks": [
+          "Je tiens à préciser que je n’ai volé personne. J’ai récupéré un croissant. La nuance est dans le poignet.",
+          "Il était sept heures cinquante-huit à la boulangerie du marché, à {place}. Derrière la vitre, il en restait un. Un seul, légèrement plus doré d’un côté, déjà glissé dans son sachet comme s’il m’attendait.",
+          "J’ai posé la main sur le papier. Une autre main s’y trouvait déjà. Au bout de cette main, il y avait {b}.",
+          "« On peut le couper en deux », a proposé {b}, avec un calme suspect.",
+          "J’ai répondu que c’était une excellente idée et que ma moitié serait la plus grande. Avec le recul, la deuxième partie de la phrase était de trop.",
+          "Nous avons tiré chacun de notre côté. Le sachet a choisi le milieu."
+        ]
+      },
+      "B": {
+        "time": "07:30",
+        "title": "Plan numéro quatre",
+        "mark": "12 croissants",
+        "blocks": [
+          "Pour que tout ait l’air naturel, il m’avait fallu trois semaines de préparation et un tableau.",
+          "À sept heures trente, j’ai acheté les douze croissants de la boulangerie du marché, à {place}. Onze pour l’équipe. Le douzième, j’ai demandé à la boulangère de le remettre en vitrine, dans un sachet sur lequel j’avais écrit au feutre.",
+          "{a} passe tous les matins à sept heures cinquante-huit. J’en avais conclu à une passion pour les croissants. (Voir le tableau, colonne C.)",
+          "Il suffisait ensuite de me tenir près des baguettes et de ne toucher à rien.",
+          "À sept heures cinquante-sept, une personne en ciré jaune a demandé le dernier croissant. J’ai touché à quelque chose.",
+          "J’ai tendu le bras et attrapé le sachet. Une seconde main est arrivée dessus. C’était {a}.",
+          "« On peut le couper en deux. » Cette phrase ne figurait dans aucune version du plan."
+        ]
+      }
+    },
+    {
+      "A": {
+        "time": "08:04",
+        "title": "Pièce à conviction",
+        "mark": "2 moitiés",
+        "blocks": [
+          "Bilan du partage. À {b}, un morceau de papier. À moi, l’autre morceau de papier et la totalité du croissant. J’appelle cela une négociation.",
+          "Je m’attendais à une protestation. {b} a regardé sa moitié de sachet et a éclaté de rire. J’ai trouvé ça vexant.",
+          "Dehors, j’ai remarqué qu’on avait écrit quelque chose sur ma moitié. Quelques lettres au feutre, coupées net par la déchirure.",
+          { "torn": "phrase" },
+          "Une commande, sans doute. Les boulangers écrivent sur tout. J’ai plié le papier et je l’ai gardé, pour avoir une preuve.",
+          "Je dois maintenant reconnaître un point faible dans mon dossier. Je n’aime pas beaucoup les croissants. Depuis septembre, je passe à sept heures cinquante-huit parce que {b} arrive à huit heures. Deux minutes, c’est ce qu’il faut pour avoir l’air d’être là par hasard."
+        ]
+      },
+      "B": {
+        "time": "08:04",
+        "title": "Dommages collatéraux",
+        "mark": "0 croissant",
+        "blocks": [
+          "{a} a réclamé la plus grande moitié. Je tirais pour sauver la phrase. {a} tirait pour sauver le croissant. Le papier n’a pas survécu à nos deux bonnes intentions.",
+          "J’ai regardé ce qui me restait. Un côté de sachet, sans croissant, avec la fin d’une phrase que je connaissais par cœur.",
+          { "torn": "phrase" },
+          "J’ai ri. Depuis septembre, je cherchais une excuse pour partager un petit déjeuner avec {a}. Je venais de partager un emballage.",
+          "La personne en ciré jaune a pris une brioche et m’a souhaité bon courage."
+        ]
+      }
+    },
+    {
+      "A": {
+        "time": "12:10",
+        "title": "Onze témoins",
+        "mark": "11 croissants",
+        "blocks": [
+          "À midi dix, un plateau est apparu au milieu de la table de réunion. Onze croissants. Je les ai comptés deux fois, par conscience professionnelle.",
+          "Un mot était posé contre le sucrier. « Pardon pour le douzième. C’était en souvenir de ceci. »",
+          { "quote": "memory" },
+          "J’ai relu la ligne debout, la bouche pleine. J’avais reconnu ce jour avant d’arriver au bout.",
+          "Restait une question pénible. Quand on possède onze croissants, pourquoi se battre pour le dernier ?",
+          "J’ai traversé le couloir, sorti de ma poche ma moitié de sachet et je l’ai posée sur le bureau de {b}, bord déchiré vers la place vide."
+        ]
+      },
+      "B": {
+        "time": "12:10",
+        "title": "Mot d’excuse",
+        "mark": "11 croissants",
+        "blocks": [
+          "Il me restait onze croissants et aucun plan. À midi dix, je les ai posés sur la table de réunion avec un mot. « Pardon pour le douzième. C’était en souvenir de ceci. »",
+          { "quote": "memory" },
+          "C’est ce jour-là que je voulais refaire. J’avais tout reconstitué dans le tableau, sauf le principal. On ne met pas {a} dans une colonne.",
+          "J’ai attendu dans mon bureau en faisant semblant de lire un document. Il était à l’envers.",
+          "{a} a poussé la porte, une miette au coin des lèvres, et a posé sur mon bureau un morceau de papier déchiré. J’ai ouvert mon tiroir. J’avais gardé l’autre."
+        ]
+      }
+    }
+  ],
+  "coda": [
+    "Bord à bord, les deux moitiés du sachet tenaient encore.",
+    { "quote": "phrase" },
+    "{a} ne venait pas pour les croissants. {b} n’en voulait pas.",
+    "Les onze autres ont très bien tenu leur rôle."
+  ],
+  "canon": {
+    "facts": [
+      {
+        "id": "planted_croissant",
+        "owner": "B",
+        "text": "B a acheté les douze croissants et fait remettre le dernier en vitrine, dans un sachet où une phrase était écrite.",
+        "tells": ["tableau", "ciré", "sept heures trente", "plan numéro", "remettre en vitrine", "douze croissants"]
+      },
+      {
+        "id": "not_the_croissants",
+        "owner": "A",
+        "text": "A n’aime pas les croissants et vient à 7 h 58 pour croiser B.",
+        "tells": ["n’aime pas beaucoup les croissants", "n’aime pas les croissants", "par hasard", "deux minutes"]
+      }
+    ],
+    "objects": [
+      { "name": "le croissant de la vitrine", "holders": [{ "time": "07:30", "holder": "la boulangerie" }, { "time": "08:04", "holder": "A" }] },
+      { "name": "la moitié gauche du sachet", "holders": [{ "time": "08:04", "holder": "A" }, { "time": "12:10", "holder": "B" }] },
+      { "name": "la moitié droite du sachet", "holders": [{ "time": "08:04", "holder": "B" }] }
+    ],
+    "clocks": [],
+    "rules": [
+      {
+        "id": "a_ate_it",
+        "text": "Le croissant de la vitrine n’a pas été partagé. A l’a mangé en entier.",
+        "forbidden": ["nous avons partagé le croissant", "la moitié du croissant pour chacun"]
+      }
+    ],
+    "anchors": [
+      { "coda": "les deux moitiés du sachet", "A": "ma moitié de sachet", "B": "j’avais gardé l’autre" },
+      { "coda": "ne venait pas pour les croissants", "A": "je n’aime pas beaucoup les croissants", "B": "une passion pour les croissants" }
+    ],
+    "shared": { "scene": 1, "A": "le couper en deux", "B": "le couper en deux" }
+  }
+}

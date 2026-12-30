@@ -1,0 +1,58 @@
+.desk {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.letter-form,
+.gift-panel {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(56px, 8vw, 120px) var(--gutter);
+}
+.letter-form {
+  color: var(--a-ink);
+}
+.gift-panel {
+  color: var(--b-ink);
+}
+.blank {
+  display: grid;
+  gap: 4px;
+}
+.blank label {
+  font: 600 25px/1.1 var(--serif);
+}
+.blank textarea {
+  field-sizing: content;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 0 8px;
+  border: 0;
+  border-bottom: 2px solid;
+  border-radius: 0;
+  resize: vertical;
+  background: none;
+  color: inherit;
+  font: 600 30px/1.15 var(--hand);
+}
+.count {
+  justify-self: end;
+  font-size: 15px;
+}
+
+@media (max-width: 860px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .letter-form,
+  .gift-panel {
+    padding-block: 48px;
+  }
+  .letter-form {
+    background: var(--a-tint);
+  }
+  .gift-panel {
+    background: var(--b-tint);
+  }
+}

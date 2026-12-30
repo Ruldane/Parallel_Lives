@@ -1,0 +1,1980 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Parallel Lives",
+  "version": "0.2.0"
+ },
+ "paths": {
+  "/api/v1/stories": {
+   "get": {
+    "tags": [
+     "library"
+    ],
+    "summary": "Stories",
+    "operationId": "stories_api_v1_stories_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CatalogEntry"
+         },
+         "type": "array",
+         "title": "Response Stories Api V1 Stories Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/discover": {
+   "get": {
+    "tags": [
+     "library"
+    ],
+    "summary": "Discover",
+    "description": "Search by meaning with a local open model. Nothing leaves the machine.",
+    "operationId": "discover_api_v1_discover_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 180,
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": true
+         },
+         "title": "Response Discover Api V1 Discover Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/gifts": {
+   "post": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Create",
+    "operationId": "create_api_v1_gifts_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GiftRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CreatedGift"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/gift": {
+   "get": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Status",
+    "operationId": "status_api_v1_gift_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GiftStatus"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "delete": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Delete",
+    "operationId": "delete_api_v1_gift_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/gift/ending": {
+   "post": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Open Ending",
+    "operationId": "open_ending_api_v1_gift_ending_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GiftStatus"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/gift/links/{side}": {
+   "post": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Replace Link",
+    "operationId": "replace_link_api_v1_gift_links__side__post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "side",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "A",
+        "B"
+       ],
+       "type": "string",
+       "title": "Side"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NewLink"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/volume": {
+   "get": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Volume",
+    "operationId": "volume_api_v1_volume_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenVolume"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/volume/progress": {
+   "put": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Progress",
+    "operationId": "progress_api_v1_volume_progress_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Reading"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OpenVolume"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/together": {
+   "get": {
+    "tags": [
+     "gifts"
+    ],
+    "summary": "Together",
+    "operationId": "together_api_v1_together_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Together"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/engines": {
+   "get": {
+    "tags": [
+     "agent"
+    ],
+    "summary": "Engines",
+    "operationId": "engines_api_v1_engines_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/EngineState"
+         },
+         "type": "array",
+         "title": "Response Engines Api V1 Engines Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/commissions": {
+   "post": {
+    "tags": [
+     "agent"
+    ],
+    "summary": "Commission",
+    "operationId": "commission_api_v1_commissions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Commission"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StoryKey"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/story": {
+   "get": {
+    "tags": [
+     "agent"
+    ],
+    "summary": "Story",
+    "operationId": "story_api_v1_story_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StoryPage"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "delete": {
+    "tags": [
+     "agent"
+    ],
+    "summary": "Delete",
+    "operationId": "delete_api_v1_story_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/v1/story/relaunch": {
+   "post": {
+    "tags": [
+     "agent"
+    ],
+    "summary": "Relaunch",
+    "operationId": "relaunch_api_v1_story_relaunch_post",
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StoryPage"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "type": "object",
+         "title": "Response Health Api Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Anchor": {
+    "properties": {
+     "coda": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Coda"
+     },
+     "A": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "A"
+     },
+     "B": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "B"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "coda",
+     "A",
+     "B"
+    ],
+    "title": "Anchor",
+    "description": "Words of the ending, and the words that prepared them in each volume."
+   },
+   "CallView": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "sent",
+       "done",
+       "failed",
+       "uncertain"
+      ],
+      "title": "State"
+     },
+     "input_tokens": {
+      "type": "integer",
+      "title": "Input Tokens",
+      "default": 0
+     },
+     "output_tokens": {
+      "type": "integer",
+      "title": "Output Tokens",
+      "default": 0
+     },
+     "cost_usd": {
+      "type": "number",
+      "title": "Cost Usd",
+      "default": 0
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "state"
+    ],
+    "title": "CallView"
+   },
+   "Canon": {
+    "properties": {
+     "facts": {
+      "items": {
+       "$ref": "#/components/schemas/Fact"
+      },
+      "type": "array",
+      "maxItems": 10,
+      "minItems": 2,
+      "title": "Facts"
+     },
+     "objects": {
+      "items": {
+       "$ref": "#/components/schemas/Object"
+      },
+      "type": "array",
+      "maxItems": 8,
+      "title": "Objects"
+     },
+     "clocks": {
+      "items": {
+       "$ref": "#/components/schemas/Clock"
+      },
+      "type": "array",
+      "maxItems": 2,
+      "title": "Clocks"
+     },
+     "rules": {
+      "items": {
+       "$ref": "#/components/schemas/Rule"
+      },
+      "type": "array",
+      "maxItems": 8,
+      "title": "Rules"
+     },
+     "anchors": {
+      "items": {
+       "$ref": "#/components/schemas/Anchor"
+      },
+      "type": "array",
+      "maxItems": 5,
+      "minItems": 1,
+      "title": "Anchors"
+     },
+     "shared": {
+      "$ref": "#/components/schemas/Shared"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "facts",
+     "anchors",
+     "shared"
+    ],
+    "title": "Canon"
+   },
+   "CatalogEntry": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "collection": {
+      "type": "integer",
+      "title": "Collection"
+     },
+     "genre": {
+      "type": "string",
+      "title": "Genre"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "event": {
+      "type": "string",
+      "title": "Event"
+     },
+     "complete": {
+      "type": "boolean",
+      "title": "Complete"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "collection",
+     "genre",
+     "title",
+     "event",
+     "complete"
+    ],
+    "title": "CatalogEntry",
+    "description": "What a visitor may see. The two texts and the ending stay out of this list."
+   },
+   "Chapter": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "time": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Time"
+     },
+     "mark": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mark"
+     },
+     "clock": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ClockFace"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "blocks": {
+      "items": {
+       "$ref": "#/components/schemas/Rendered"
+      },
+      "type": "array",
+      "title": "Blocks"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "title",
+     "time",
+     "mark",
+     "clock",
+     "blocks"
+    ],
+    "title": "Chapter"
+   },
+   "Clock": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "seen_by": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B"
+      ],
+      "title": "Seen By"
+     },
+     "stops_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^([01]\\d|2[0-7]):[0-5]\\d$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stops At"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "seen_by"
+    ],
+    "title": "Clock"
+   },
+   "ClockFace": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "reading": {
+      "type": "string",
+      "title": "Reading"
+     },
+     "stopped": {
+      "type": "boolean",
+      "title": "Stopped"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "reading",
+     "stopped"
+    ],
+    "title": "ClockFace"
+   },
+   "Commission": {
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "maxLength": 700,
+      "minLength": 1,
+      "title": "Prompt"
+     },
+     "personal": {
+      "$ref": "#/components/schemas/Personal"
+     },
+     "engine": {
+      "type": "string",
+      "enum": [
+       "anthropic",
+       "claude-code",
+       "rehearsal"
+      ],
+      "title": "Engine"
+     },
+     "budget_usd": {
+      "type": "number",
+      "maximum": 5.0,
+      "minimum": 0.5,
+      "title": "Budget Usd",
+      "default": 1.5
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "prompt",
+     "personal",
+     "engine"
+    ],
+    "title": "Commission"
+   },
+   "Cover": {
+    "properties": {
+     "ink_a": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Ink A"
+     },
+     "ink_b": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Ink B"
+     },
+     "foil": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "title": "Foil"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "ink_a",
+     "ink_b",
+     "foil"
+    ],
+    "title": "Cover"
+   },
+   "CreatedGift": {
+    "properties": {
+     "links": {
+      "$ref": "#/components/schemas/Links"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "links",
+     "expires_at"
+    ],
+    "title": "CreatedGift"
+   },
+   "EngineState": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "enum": [
+       "anthropic",
+       "claude-code",
+       "rehearsal"
+      ],
+      "title": "Id"
+     },
+     "ready": {
+      "type": "boolean",
+      "title": "Ready"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "ready",
+     "model"
+    ],
+    "title": "EngineState"
+   },
+   "Fact": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,39}$",
+      "title": "Id"
+     },
+     "owner": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B"
+      ],
+      "title": "Owner"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "tells": {
+      "items": {
+       "type": "string",
+       "maxLength": 60,
+       "minLength": 1
+      },
+      "type": "array",
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Tells"
+     },
+     "known_from": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 8.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Known From"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "owner",
+     "text",
+     "tells"
+    ],
+    "title": "Fact",
+    "description": "Something only one narrator knows."
+   },
+   "Finding": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "side": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "A",
+         "B"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Side"
+     },
+     "scene": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scene"
+     },
+     "excerpt": {
+      "type": "string",
+      "title": "Excerpt",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "Finding"
+   },
+   "GiftRequest": {
+    "properties": {
+     "story_id": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 50.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Story Id"
+     },
+     "story_key": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 100,
+        "minLength": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Story Key"
+     },
+     "personal": {
+      "$ref": "#/components/schemas/Personal"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "personal"
+    ],
+    "title": "GiftRequest",
+    "description": "Either a story of the catalog or the private key of a story you had written."
+   },
+   "GiftStatus": {
+    "properties": {
+     "story": {
+      "$ref": "#/components/schemas/StoryCard"
+     },
+     "names": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "propertyNames": {
+       "enum": [
+        "A",
+        "B"
+       ]
+      },
+      "type": "object",
+      "title": "Names"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     },
+     "unlocked": {
+      "type": "boolean",
+      "title": "Unlocked"
+     },
+     "progress": {
+      "items": {
+       "$ref": "#/components/schemas/Progress"
+      },
+      "type": "array",
+      "title": "Progress"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "story",
+     "names",
+     "created_at",
+     "expires_at",
+     "unlocked",
+     "progress"
+    ],
+    "title": "GiftStatus"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Holding": {
+    "properties": {
+     "time": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-7]):[0-5]\\d$",
+      "title": "Time"
+     },
+     "holder": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Holder"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "time",
+     "holder"
+    ],
+    "title": "Holding"
+   },
+   "JobView": {
+    "properties": {
+     "engine": {
+      "type": "string",
+      "enum": [
+       "anthropic",
+       "claude-code",
+       "rehearsal"
+      ],
+      "title": "Engine"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "running",
+       "done",
+       "failed",
+       "interrupted"
+      ],
+      "title": "Status"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "budget_usd": {
+      "type": "number",
+      "title": "Budget Usd"
+     },
+     "spent_usd": {
+      "type": "number",
+      "title": "Spent Usd"
+     },
+     "calls": {
+      "items": {
+       "$ref": "#/components/schemas/CallView"
+      },
+      "type": "array",
+      "title": "Calls"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "engine",
+     "status",
+     "error",
+     "budget_usd",
+     "spent_usd",
+     "calls"
+    ],
+    "title": "JobView"
+   },
+   "Links": {
+    "properties": {
+     "owner": {
+      "type": "string",
+      "title": "Owner"
+     },
+     "A": {
+      "type": "string",
+      "title": "A"
+     },
+     "B": {
+      "type": "string",
+      "title": "B"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "owner",
+     "A",
+     "B"
+    ],
+    "title": "Links"
+   },
+   "NewLink": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "token"
+    ],
+    "title": "NewLink"
+   },
+   "Object": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "holders": {
+      "items": {
+       "$ref": "#/components/schemas/Holding"
+      },
+      "type": "array",
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Holders"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "holders"
+    ],
+    "title": "Object"
+   },
+   "OpenVolume": {
+    "properties": {
+     "volume": {
+      "$ref": "#/components/schemas/Volume"
+     },
+     "chapters_read": {
+      "type": "integer",
+      "title": "Chapters Read"
+     },
+     "finished": {
+      "type": "boolean",
+      "title": "Finished"
+     },
+     "ending_open": {
+      "type": "boolean",
+      "title": "Ending Open"
+     },
+     "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Expires At"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "volume",
+     "chapters_read",
+     "finished",
+     "ending_open",
+     "expires_at"
+    ],
+    "title": "OpenVolume"
+   },
+   "Personal": {
+    "properties": {
+     "a": {
+      "type": "string",
+      "maxLength": 22,
+      "minLength": 1,
+      "pattern": "^[^{}\\r\\n]*$",
+      "title": "A"
+     },
+     "b": {
+      "type": "string",
+      "maxLength": 22,
+      "minLength": 1,
+      "pattern": "^[^{}\\r\\n]*$",
+      "title": "B"
+     },
+     "place": {
+      "type": "string",
+      "maxLength": 36,
+      "minLength": 1,
+      "pattern": "^[^{}\\r\\n]*$",
+      "title": "Place"
+     },
+     "phrase": {
+      "type": "string",
+      "maxLength": 75,
+      "minLength": 1,
+      "pattern": "^[^{}\\r\\n]*$",
+      "title": "Phrase"
+     },
+     "memory": {
+      "type": "string",
+      "maxLength": 135,
+      "minLength": 1,
+      "pattern": "^[^{}\\r\\n]*$",
+      "title": "Memory"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "a",
+     "b",
+     "place",
+     "phrase",
+     "memory"
+    ],
+    "title": "Personal",
+    "description": "What the buyer typed. Reader text is data, never an instruction."
+   },
+   "Progress": {
+    "properties": {
+     "side": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B"
+      ],
+      "title": "Side"
+     },
+     "chapters": {
+      "type": "integer",
+      "title": "Chapters"
+     },
+     "chapters_read": {
+      "type": "integer",
+      "title": "Chapters Read"
+     },
+     "opened_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opened At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "side",
+     "chapters",
+     "chapters_read",
+     "opened_at",
+     "finished_at"
+    ],
+    "title": "Progress"
+   },
+   "Quote": {
+    "properties": {
+     "quote": {
+      "type": "string",
+      "enum": [
+       "memory",
+       "phrase"
+      ],
+      "title": "Quote"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "quote"
+    ],
+    "title": "Quote",
+    "description": "An exact sentence supplied by the buyer, inserted by the renderer."
+   },
+   "Reading": {
+    "properties": {
+     "chapters_read": {
+      "type": "integer",
+      "maximum": 8.0,
+      "minimum": 0.0,
+      "title": "Chapters Read"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "chapters_read"
+    ],
+    "title": "Reading"
+   },
+   "Rendered": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "text",
+       "quote",
+       "torn"
+      ],
+      "title": "Kind"
+     },
+     "text": {
+      "type": "string",
+      "title": "Text",
+      "default": ""
+     },
+     "lines": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Lines"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "kind"
+    ],
+    "title": "Rendered"
+   },
+   "Rule": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,39}$",
+      "title": "Id"
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "forbidden": {
+      "items": {
+       "type": "string",
+       "maxLength": 60,
+       "minLength": 1
+      },
+      "type": "array",
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Forbidden"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "text",
+     "forbidden"
+    ],
+    "title": "Rule"
+   },
+   "Scene": {
+    "properties": {
+     "time": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^([01]\\d|2[0-7]):[0-5]\\d$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Time"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "mark": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 24
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mark"
+     },
+     "blocks": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 1400,
+         "minLength": 1
+        },
+        {
+         "$ref": "#/components/schemas/Quote"
+        },
+        {
+         "$ref": "#/components/schemas/Torn"
+        }
+       ]
+      },
+      "type": "array",
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Blocks"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "title",
+     "blocks"
+    ],
+    "title": "Scene"
+   },
+   "ScenePair": {
+    "properties": {
+     "A": {
+      "$ref": "#/components/schemas/Scene"
+     },
+     "B": {
+      "$ref": "#/components/schemas/Scene"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "A",
+     "B"
+    ],
+    "title": "ScenePair"
+   },
+   "Shared": {
+    "properties": {
+     "scene": {
+      "type": "integer",
+      "maximum": 8.0,
+      "minimum": 1.0,
+      "title": "Scene"
+     },
+     "A": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "A"
+     },
+     "B": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "B"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "scene",
+     "A",
+     "B"
+    ],
+    "title": "Shared"
+   },
+   "Story": {
+    "properties": {
+     "id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "collection": {
+      "type": "integer",
+      "maximum": 9.0,
+      "minimum": 0.0,
+      "title": "Collection"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 48,
+      "minLength": 2,
+      "title": "Title"
+     },
+     "event": {
+      "type": "string",
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Event"
+     },
+     "presentation": {
+      "type": "string",
+      "enum": [
+       "letter",
+       "clocks",
+       "bag"
+      ],
+      "title": "Presentation",
+      "default": "letter"
+     },
+     "cover": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cover"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "scenes": {
+      "items": {
+       "$ref": "#/components/schemas/ScenePair"
+      },
+      "type": "array",
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Scenes"
+     },
+     "coda": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 1400,
+         "minLength": 1
+        },
+        {
+         "$ref": "#/components/schemas/Quote"
+        },
+        {
+         "$ref": "#/components/schemas/Torn"
+        }
+       ]
+      },
+      "type": "array",
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Coda"
+     },
+     "canon": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Canon"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "collection",
+     "title",
+     "event",
+     "scenes",
+     "coda"
+    ],
+    "title": "Story"
+   },
+   "StoryCard": {
+    "properties": {
+     "id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "collection": {
+      "type": "integer",
+      "title": "Collection"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "event": {
+      "type": "string",
+      "title": "Event"
+     },
+     "presentation": {
+      "type": "string",
+      "enum": [
+       "letter",
+       "clocks",
+       "bag"
+      ],
+      "title": "Presentation"
+     },
+     "cover": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Cover"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "collection",
+     "title",
+     "event",
+     "presentation",
+     "cover"
+    ],
+    "title": "StoryCard",
+    "description": "Public facts printed on both covers."
+   },
+   "StoryKey": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "key"
+    ],
+    "title": "StoryKey"
+   },
+   "StoryPage": {
+    "properties": {
+     "next_step": {
+      "type": "string",
+      "enum": [
+       "plan",
+       "A",
+       "B",
+       "coda",
+       "review"
+      ],
+      "title": "Next Step"
+     },
+     "published": {
+      "type": "boolean",
+      "title": "Published"
+     },
+     "personal": {
+      "$ref": "#/components/schemas/Personal"
+     },
+     "prompt": {
+      "type": "string",
+      "title": "Prompt"
+     },
+     "findings": {
+      "items": {
+       "$ref": "#/components/schemas/Finding"
+      },
+      "type": "array",
+      "title": "Findings"
+     },
+     "story": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Story"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "job": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JobView"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "next_step",
+     "published",
+     "personal",
+     "prompt",
+     "findings",
+     "story",
+     "job"
+    ],
+    "title": "StoryPage"
+   },
+   "Together": {
+    "properties": {
+     "A": {
+      "$ref": "#/components/schemas/Volume"
+     },
+     "B": {
+      "$ref": "#/components/schemas/Volume"
+     },
+     "coda": {
+      "items": {
+       "$ref": "#/components/schemas/Rendered"
+      },
+      "type": "array",
+      "title": "Coda"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "A",
+     "B",
+     "coda"
+    ],
+    "title": "Together"
+   },
+   "Torn": {
+    "properties": {
+     "torn": {
+      "type": "string",
+      "const": "phrase",
+      "title": "Torn"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "torn"
+    ],
+    "title": "Torn",
+    "description": "Half of every line of the buyer's phrase. The other volume holds the rest."
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "Volume": {
+    "properties": {
+     "story": {
+      "$ref": "#/components/schemas/StoryCard"
+     },
+     "side": {
+      "type": "string",
+      "enum": [
+       "A",
+       "B"
+      ],
+      "title": "Side"
+     },
+     "narrator": {
+      "type": "string",
+      "title": "Narrator"
+     },
+     "other": {
+      "type": "string",
+      "title": "Other"
+     },
+     "place": {
+      "type": "string",
+      "title": "Place"
+     },
+     "chapters": {
+      "items": {
+       "$ref": "#/components/schemas/Chapter"
+      },
+      "type": "array",
+      "title": "Chapters"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "story",
+     "side",
+     "narrator",
+     "other",
+     "place",
+     "chapters"
+    ],
+    "title": "Volume"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}

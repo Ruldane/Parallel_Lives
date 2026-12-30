@@ -1,0 +1,12 @@
+import "@fontsource/bebas-neue/latin-400.css";
+import "@fontsource/bricolage-grotesque/latin-500.css";
+import "@fontsource/bricolage-grotesque/latin-800.css";
+import "@fontsource/caveat/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-600-italic.css";
+import "@fontsource/dm-mono/latin-400.css";
+import "@fontsource/lora/latin-400.css";
+import "@fontsource/lora/latin-400-italic.css";
+import "@fontsource/ysabeau/latin-500.css";
+import "@fontsource/ysabeau/latin-700.css";

@@ -1,0 +1,231 @@
+{
+  "plan": {
+    "title": "L’Affaire du basilic",
+    "event": "Au matin, un pot de basilic a changé de fenêtre.",
+    "collection": 2,
+    "presentation": "letter",
+    "cover": {
+      "ink_a": "#1f3d2b",
+      "ink_b": "#43254f",
+      "foil": "#f3e6c4"
+    },
+    "voice_a": {
+      "notices": "Les indices, les détails, les contradictions.",
+      "avoids": "D’admettre pourquoi cette plante compte.",
+      "rhythm": "Des phrases courtes, un ton d’enquête."
+    },
+    "voice_b": {
+      "notices": "Les gestes et le ridicule de la situation.",
+      "avoids": "D’expliquer ce qui a été fait pour quelqu’un.",
+      "rhythm": "Des phrases souples, une chute à la fin."
+    },
+    "beats": [
+      {
+        "time_a": "06:40",
+        "time_b": "02:10",
+        "public": "Le pot de basilic quitte la fenêtre de A pour celle de B.",
+        "a": "A découvre l’absence du pot et suit une feuille jusqu’à la porte de B.",
+        "b": "B sort de nuit pour mettre la plante à l’abri."
+      },
+      {
+        "time_a": "07:15",
+        "time_b": "07:15",
+        "public": "A frappe chez B. B ouvre la porte et prononce leur phrase.",
+        "a": "A voit la plante et croit à un vol sans gravité.",
+        "b": "B répond par leur phrase et espère être compris."
+      },
+      {
+        "time_a": "19:30",
+        "time_b": "19:30",
+        "public": "A traverse le palier avec deux assiettes. La porte est ouverte.",
+        "a": "A reconnaît la vraie raison de ce basilic.",
+        "b": "B veut rendre la plante."
+      }
+    ],
+    "canon": {
+      "facts": [
+        {
+          "id": "night_rescue",
+          "owner": "B",
+          "text": "B a rentré le basilic en pleine nuit pour le sauver du gel.",
+          "tells": [
+            "gel",
+            "échelle",
+            "sous zéro",
+            "deux heures dix"
+          ]
+        },
+        {
+          "id": "never_cooks",
+          "owner": "A",
+          "text": "A ne cuisine jamais et gardait cette plante pour l’offrir.",
+          "tells": [
+            "ne cuisine jamais",
+            "quelque chose à offrir"
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "name": "le pot bleu",
+          "holders": [
+            {
+              "time": "01:00",
+              "holder": "A"
+            },
+            {
+              "time": "02:10",
+              "holder": "B"
+            }
+          ]
+        }
+      ],
+      "clocks": [],
+      "rules": [
+        {
+          "id": "nobody_stole",
+          "text": "Personne n’a volé le basilic. Il a passé la nuit à quelques mètres.",
+          "forbidden": [
+            "un inconnu avait volé",
+            "volé par un inconnu"
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "coda": "le pot bleu",
+          "A": "le pot bleu",
+          "B": "le pot bleu"
+        },
+        {
+          "coda": "les deux portes",
+          "A": "la porte était déjà ouverte",
+          "B": "laissé la porte ouverte"
+        }
+      ],
+      "shared": {
+        "scene": 2,
+        "A": "a ouvert sa porte",
+        "B": "ouvert ma porte"
+      }
+    }
+  },
+  "volume_A": {
+    "scenes": [
+      {
+        "title": "Disparition",
+        "blocks": [
+          "À six heures quarante, ma fenêtre était vide. La veille encore, le pot bleu montait la garde entre le rideau et la vitre.",
+          "J’ai relevé les indices. Un peu de terre sur le rebord. Une feuille sur le palier. Elle pointait vers la porte de {b}.",
+          "Dans le dossier de nos années communes, j’ai relu la première pièce.",
+          {
+            "quote": "memory"
+          },
+          "Je connais {b} depuis assez longtemps pour ne jamais conclure trop vite. J’ai donc conclu en buvant un café.",
+          "Peut-être {b} avait-il voulu le protéger du gel."
+        ]
+      },
+      {
+        "title": "Interrogatoire",
+        "blocks": [
+          "{b} a ouvert sa porte avec de la terre plein les mains. C’est ce qu’on appelle une arrestation facile.",
+          "« Tu cherches quelque chose ? »",
+          "J’ai répondu que je passais. À sept heures quinze, en chaussettes, avec une loupe.",
+          "Derrière son épaule, le basilic prenait la lumière. Il avait l’air de se porter mieux que chez moi. J’ai trouvé cela humiliant.",
+          "{b} a ajouté, comme si cela expliquait tout :",
+          {
+            "quote": "phrase"
+          }
+        ]
+      },
+      {
+        "title": "Aveux",
+        "blocks": [
+          "Le soir, j’ai rédigé mes propres aveux. Je ne cuisine jamais. J’avais choisi ce basilic pour avoir quelque chose à offrir un jour, sans trouver le jour.",
+          "J’ai traversé le palier avec deux assiettes et un paquet de pâtes encore fermé.",
+          "La porte était déjà ouverte. Sur la table, le pot bleu attendait entre deux verres."
+        ]
+      }
+    ]
+  },
+  "repair_A": {
+    "scenes": [
+      {
+        "title": "Disparition",
+        "blocks": [
+          "À six heures quarante, ma fenêtre était vide. La veille encore, le pot bleu montait la garde entre le rideau et la vitre.",
+          "J’ai relevé les indices. Un peu de terre sur le rebord. Une feuille sur le palier. Elle pointait vers la porte de {b}.",
+          "Dans le dossier de nos années communes, j’ai relu la première pièce.",
+          {
+            "quote": "memory"
+          },
+          "Je connais {b} depuis assez longtemps pour ne jamais conclure trop vite. J’ai donc conclu en buvant un café."
+        ]
+      },
+      {
+        "title": "Interrogatoire",
+        "blocks": [
+          "{b} a ouvert sa porte avec de la terre plein les mains. C’est ce qu’on appelle une arrestation facile.",
+          "« Tu cherches quelque chose ? »",
+          "J’ai répondu que je passais. À sept heures quinze, en chaussettes, avec une loupe.",
+          "Derrière son épaule, le basilic prenait la lumière. Il avait l’air de se porter mieux que chez moi. J’ai trouvé cela humiliant.",
+          "{b} a ajouté, comme si cela expliquait tout :",
+          {
+            "quote": "phrase"
+          }
+        ]
+      },
+      {
+        "title": "Aveux",
+        "blocks": [
+          "Le soir, j’ai rédigé mes propres aveux. Je ne cuisine jamais. J’avais choisi ce basilic pour avoir quelque chose à offrir un jour, sans trouver le jour.",
+          "J’ai traversé le palier avec deux assiettes et un paquet de pâtes encore fermé.",
+          "La porte était déjà ouverte. Sur la table, le pot bleu attendait entre deux verres."
+        ]
+      }
+    ]
+  },
+  "volume_B": {
+    "scenes": [
+      {
+        "title": "Sauvetage",
+        "blocks": [
+          "À deux heures dix du matin, le thermomètre de la cour est passé sous zéro. Sur le rebord de {a}, le pot bleu n’avait aucune chance contre le gel.",
+          "J’ai pris l’échelle, une lampe et une décision que je n’aurais pas prise en plein jour.",
+          "En redescendant, j’ai perdu une feuille et un peu de dignité. Le concierge a éteint sa lumière pour me laisser chercher les deux.",
+          "Dans ma cuisine, j’ai parlé au basilic pour le rassurer. Je lui ai raconté la seule histoire que je connais bien.",
+          {
+            "quote": "memory"
+          }
+        ]
+      },
+      {
+        "title": "Flagrant délit",
+        "blocks": [
+          "À sept heures quinze, on a frappé. J’ai ouvert ma porte les mains dans le terreau, sans avoir préparé une seule explication.",
+          "{a} tenait une loupe. L’enquête avançait vite.",
+          "Je pouvais dire la vérité, parler de l’échelle et du froid. J’ai préféré nos mots à nous. D’habitude, {a} sait lire ce qu’il y a derrière.",
+          {
+            "quote": "phrase"
+          },
+          "Cette fois, {a} a surtout regardé le pot."
+        ]
+      },
+      {
+        "title": "Restitution",
+        "blocks": [
+          "À partir de dix-neuf heures, j’ai laissé la porte ouverte. À dix-neuf heures trente, je l’avais refermée et rouverte quatre fois.",
+          "{a} a traversé le palier avec deux assiettes et des pâtes que personne n’avait jamais fait cuire.",
+          "J’ai voulu rendre le pot bleu. {a} l’a posé sur ma fenêtre, du côté où le soleil arrive en premier."
+        ]
+      }
+    ]
+  },
+  "coda": {
+    "blocks": [
+      "Au printemps, le pot bleu n’avait plus d’adresse fixe.",
+      "Il passait l’hiver chez {b} et l’été chez {a}.",
+      "Entre deux saisons, les deux portes restaient ouvertes."
+    ]
+  }
+}
