@@ -86,6 +86,7 @@ def test_every_cover_holds_long_names(visit):
         page.locator(".pair", has=page.get_by_text(story["title"], exact=True)).first.click()
         expect(page.get_by_test_id("cover-A")).to_contain_text(story["title"])
         assert not page.evaluate(SPILLS), story["title"]
+        expect(page.locator(".cover .double")).to_have_count(2)
 
 
 @pytest.mark.parametrize("width", [320, 390, 768, 1024, 1440])

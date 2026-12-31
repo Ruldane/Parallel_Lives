@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STORIES } from "../../domain/catalog";
-import { DOUBLES } from "../doubles";
+import { DOUBLES, namesOf } from "../doubles";
 import { parse } from "../doubles/paint";
 import { pleatCount, rightFace } from "./geometry";
 
@@ -24,6 +24,11 @@ describe("the pleated paper", () => {
 });
 
 describe("the double pictures", () => {
+  it("leaves private stories without a borrowed meaning", () => {
+    expect(namesOf(null)).toBeNull();
+    expect(namesOf(999)).toBeNull();
+  });
+
   it("gives every story its own pair", () => {
     const pairs = STORIES.map((story) => DOUBLES[story.id ?? 0]?.names.join(" / "));
     expect(pairs).not.toContain(undefined);

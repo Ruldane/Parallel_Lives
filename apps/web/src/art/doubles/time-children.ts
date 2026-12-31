@@ -33,7 +33,7 @@ export const TIME_CHILDREN: Record<number, Double> = {
     names: ["un timbre", "un petit-beurre"],
     A: [
       `ink ${r(12, 12, 76, 76)}`,
-      `paper ${edges(4)}`,
+      `paper ${edges(4)}${c(12, 12, 4)}${c(88, 12, 4)}${c(12, 88, 4)}${c(88, 88, 4)}`,
       `foil ${r(24, 24, 52, 52)}`,
       "ink M50 28C58 36 59 46 58 58H42C41 46 42 36 50 28ZM42 50L34 62H42ZM58 50L66 62H58Z",
       "other M45 60H55L50 72Z",
@@ -144,7 +144,7 @@ export const TIME_CHILDREN: Record<number, Double> = {
     ],
     B: [
       `ink ${BOW}`,
-      `foil ${r(7, 74, 27, 18)}${r(66, 74, 27, 18)}`,
+      `other ${r(7, 74, 27, 18)}${r(66, 74, 27, 18)}`,
       "other/3 M44 62L50 70L44 78L50 86M56 62L50 70M56 78L50 86",
     ],
   },

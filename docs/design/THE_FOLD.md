@@ -37,6 +37,17 @@ The home page and the library are made of pleated paper. Each pleat has a face t
 
 A mouse moves the reader. A finger or the keyboard uses the slider, and on a phone a picture also turns as it climbs the screen. With reduced motion nothing follows the mouse, and the slider changes the picture at once. The home page walks past the sheet once, then stops. A picture out of sight gives its memory back.
 
+**The covers carry the same pair.** On paper nothing can turn, so each book keeps its own picture, whole, cut in gold leaf. The cloth shows through the holes. On many covers one small part is not gold. It has the color of the other book, the only sign that another one exists. A private story has no picture of its own, so it keeps the medallion of its collection.
+
+| | One whole picture per book (built) | One picture cut by the fold (rejected) |
+|---|---|---|
+| A single book | a clock | half a clock against the edge |
+| Both books | the same outline, two objects | one object, already seen on the home page |
+| Pairs that share an outline by contrast, such as a glass and two faces | readable | broken |
+| Frames and titles | free | crossed |
+
+For the home page, two openings were compared:
+
 | | Pleated paper (built) | Two covers side by side (first version, moved below) |
 |---|---|---|
 | First thing seen | one object that is two things | two books with the same picture |
@@ -68,7 +79,7 @@ The register would have been a new coat of paint on the letter. The bag makes th
 - **Hear it.** A touch plays the la, true or flat, made of sine waves in the browser. Nothing is loaded and nothing plays by itself.
 - **Turn it.** The key can be dragged or moved with the arrows. The threads tangle, and the title sags, because each word hangs like a string.
 - **The secret.** A moment after the last turn, the note goes back to where it was. In a single volume nobody knows why. Side by side, the other key is seen turning. This is the plot, and the reader finds it with their hands.
-- **The covers** hold one gold drawing, half on each book.
+- **The covers** hold one gold drawing, half on each book, above the keyboard and the staircase of the double picture.
 
 Only odd harmonics are used. They are level in the middle of the string, so the two halves are always one curve. Paper keeps the drawing at rest. Reduced motion keeps the sound and the new position, without the movement.
 

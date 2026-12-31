@@ -11,7 +11,7 @@ export function parse(mark: Mark) {
   return {
     color: color as keyof Palette,
     line: line ? Number(line) : 0,
-    turn: (Number(turn ?? 0) * Math.PI) / 180,
+    turn: Number(turn ?? 0),
     scale: Number(scale ?? 1),
     mirror: Boolean(mirror),
     path: mark.slice(cut + 1),
@@ -28,7 +28,7 @@ export function paint(
   for (const mark of marks.map(parse)) {
     context.save();
     context.translate(x, y);
-    context.rotate(mark.turn);
+    context.rotate((mark.turn * Math.PI) / 180);
     const unit = (size / 100) * mark.scale;
     context.scale(mark.mirror ? -unit : unit, unit);
     context.translate(-50, -50);

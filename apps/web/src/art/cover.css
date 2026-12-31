@@ -48,6 +48,19 @@
 .stamp svg {
   width: 100%;
 }
+.stamp .double {
+  width: 94%;
+  margin: auto;
+  overflow: visible;
+}
+.leaf-ink {
+  fill: var(--foil);
+}
+/* One touch of the other book, light enough for a dark cloth. */
+.leaf-other {
+  fill: color-mix(in srgb, var(--twin) 50%, #fff);
+  fill: oklch(from var(--twin) 0.7 calc(c * 1.25 + 0.03) h);
+}
 .title {
   font: 600 12.1cqw/0.94 var(--serif);
   text-wrap: balance;
@@ -137,15 +150,15 @@
   font: 600 12cqw/0.98 var(--hand);
 }
 .theme9 .stamp {
-  transform: rotate(-8deg);
+  transform: rotate(-4deg);
 }
 
 /* Threads of gold run from one cover to the other. No frame may stop them. */
 .foil-string {
   position: absolute;
-  top: 13%;
+  top: 9%;
   width: 88%;
-  height: 50%;
+  height: 34%;
   overflow: visible;
   fill: none;
   stroke: currentColor;
@@ -167,11 +180,15 @@
   margin-bottom: auto;
   padding-top: 3cqw;
 }
-.strung .stamp,
 .strung .line {
   display: none;
 }
+/* The object stands on the title, clear of the threads. */
+.strung .double {
+  width: 72%;
+  margin-bottom: 1cqw;
+}
 .strung .title {
-  font: italic 600 14cqw/0.88 var(--serif);
+  font: italic 600 13cqw/0.88 var(--serif);
   letter-spacing: -0.035em;
 }

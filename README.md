@@ -253,7 +253,7 @@ Checked on 31 December 2026, with Docker on Windows 11:
 | What | Result |
 |---|---|
 | Server: lint, strict types, tests with PostgreSQL | 70 passed |
-| Web: contract, strict types, lint, unit tests | 20 passed |
+| Web: contract, strict types, lint, unit tests | 21 passed |
 | Browser: 38 scenarios in Chromium, 320 to 1440 px, two separate readers, agent, MCP over HTTP, print | 38 passed |
 | Start from a fresh copy of the project, on 30 December | all services healthy |
 | Open a volume, 1,000 requests in a row on one computer, on 30 December | 13 ms median, 34 ms at p99 |
