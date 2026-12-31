@@ -12,3 +12,16 @@ export const pigments: [string, string, string][] = [
   ["#21624c", "#433565", "#ffed99"],
 ];
 export const numeral = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+/** Papers of each collection: the faces turned to the left, then the faces turned to the right. */
+export const papers: [string, string][] = [
+  ["#d3e3db", "#f1d6d4"],
+  ["#ddd5ee", "#cbe4df"],
+  ["#d3daea", "#f3d5cd"],
+  ["#cddef4", "#e2eac6"],
+  ["#c6e3ee", "#f6d9c1"],
+  ["#fad5c4", "#ead3ea"],
+  ["#e6e4bd", "#f4d5c4"],
+  ["#dbd6e9", "#ebdcc6"],
+  ["#d0daf2", "#f4d8e0"],
+  ["#cbead5", "#ddd6f3"],
+];

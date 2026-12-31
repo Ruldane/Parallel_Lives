@@ -1,0 +1,118 @@
+/* The sheet covers the shell seam: here the fold is made of paper. */
+.viewpoint {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 560px;
+  margin-top: -76px;
+  padding-top: 76px;
+  background: var(--leaf);
+}
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-inline: clamp(8px, 1.6vw, 26px);
+}
+.screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 30px);
+}
+.screen input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+/* The mark on the ground is the reader, seen from above. */
+.ground {
+  --view: 50%;
+  position: absolute;
+  inset: auto 0 9px;
+  height: 0;
+  border-top: 1px solid var(--rule);
+}
+.ground i {
+  position: absolute;
+  left: var(--view);
+  top: 0;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--brass);
+}
+.screen:has(input:focus-visible) .ground i {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.viewpoint .claim,
+.viewpoint .seen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 10px var(--gutter) 18px;
+}
+.strip strong {
+  font: 600 25px/1.1 var(--serif);
+}
+
+@media (max-width: 760px) {
+  .viewpoint {
+    height: auto;
+    margin-top: 0;
+    padding-top: 8px;
+  }
+  .screen {
+    flex: none;
+    height: min(94vw, 62dvh);
+  }
+  .viewpoint .claim,
+  .viewpoint .seen {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  .viewpoint .claim {
+    padding: 0 var(--gutter) 18px;
+    font: 600 clamp(44px, 14.6vw, 92px) / 0.88 var(--serif);
+    letter-spacing: -0.035em;
+  }
+  .claim span {
+    display: block;
+  }
+  .claim span + span {
+    text-align: right;
+  }
+  .viewpoint .seen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 14px var(--gutter) 6px;
+    font: italic 600 23px/1.05 var(--serif);
+    overflow-wrap: anywhere;
+  }
+  .seen span {
+    color: var(--a-ink);
+  }
+  .seen span + span {
+    color: var(--b-ink);
+    text-align: right;
+  }
+}

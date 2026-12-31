@@ -6,7 +6,7 @@ A book has a place where its two halves meet. Here the two halves are two people
 
 | Moment | Seam | Meaning |
 |---|---|---|
-| Studio | in the middle, can be dragged | the same minute, readable from either side |
+| Studio | in the middle, made of pleated paper, then of brass | the same minute, readable from either side |
 | Reading volume I | far right | a sliver of the other color stays visible: another book exists |
 | Reading volume II | far left | the same, mirrored |
 | Waiting | same place, dashed | the other reader has not finished |
@@ -22,9 +22,27 @@ Position, not decoration: nothing else on the page is allowed to use a vertical 
 | `--b-ink` / `--b-tint` | `#6A2135` / `#F1D6D4` | volume II, always |
 | `--ink` | `#1B1A22` | text that belongs to nobody |
 | `--leaf` | `#FEFDFB` | a page that can be read |
-| `--brass` | `#A87B23` | the seam and nothing else |
+| `--brass` | `#A87B23` | the seam, and the place of the reader in front of it |
 
 Type: **Cormorant Garamond** for titles and covers, **Ysabeau** for the interface (a sans drawn on the same Garamond skeleton by the same designer), **Lora** for long reading.
+
+## One paper, two pictures
+
+The home page and the library are made of pleated paper. Each pleat has a face turned to the left and a face turned to the right, and a different picture is printed on each. From the left there is a clock. From the right, with the same outline, there is a train wheel. **Nobody changed the picture: the reader moved.** This is the promise of the product, understood without a sentence.
+
+- **The outline is shared.** Every story of the library has its own pair: a ribbon and a butterfly, a lighthouse and a chess tower, a croissant and a smile. The drawings live in `apps/web/src/art/doubles`, and a test checks that no pair is used twice.
+- **In front of the middle**, the sheet curves around the reader: the left half shows volume I, the right half volume II, and the two halves form one object. The headline is printed the same way. The sentence that says what each person sees can only be read from one side.
+- **The library is a wall.** Each picture turns by its own angle when the reader walks past, so a wave crosses the wall. The three complete novellas hang larger.
+- **The reader is the brass mark** on the ground line, seen from above.
+
+A mouse moves the reader. A finger or the keyboard uses the slider, and on a phone a picture also turns as it climbs the screen. With reduced motion nothing follows the mouse, and the slider changes the picture at once. The home page walks past the sheet once, then stops. A picture out of sight gives its memory back.
+
+| | Pleated paper (built) | Two covers side by side (first version, moved below) |
+|---|---|---|
+| First thing seen | one object that is two things | two books with the same picture |
+| The idea is | done by the reader | written in the headline |
+| 51 stories | 51 different pairs | 10 color pairs, repeated |
+| In grayscale | two objects, still different | two covers, nearly the same |
 
 ## One composition per novella
 

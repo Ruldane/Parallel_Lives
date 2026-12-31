@@ -7,7 +7,7 @@
 You give one book to each person. Both tell the same minute.<br>
 Each one hides something the other book explains.
 
-<img src="docs/assets/parallel-lives.webp" width="900" alt="Two first names are typed and appear on two matching covers. A brass fold slides across a page and reveals one narrator, then the other. Two halves of a torn paper bag come together and a sentence becomes readable.">
+<img src="docs/assets/parallel-lives.webp" width="900" alt="A large sheet of pleated paper shows a clock from the left and a train wheel from the right. Then a wall of small pleated pictures, one per story, turns in a wave: a ribbon becomes a butterfly, opera glasses become a bicycle">
 
 [Try it](#try-it) · [How the secret holds](#how-the-secret-holds) · [Write a story with Claude Code, Codex or the built in agent](#three-ways-to-write-a-story) · [Architecture](#architecture)
 
@@ -50,7 +50,7 @@ docker compose up --build -d
 
 Open <http://localhost:4370>.
 
-1. Type two first names. They appear on the covers as you type.
+1. Walk past the picture with your mouse: each book sees another object. Type two first names. They appear on the covers as you type.
 2. Drag the brass fold over "La même minute".
 3. Choose **Offrir ces deux livres**, then **Créer les deux liens**.
 4. Open each link in its own private window and read. The last page opens when both books are finished.
@@ -251,8 +251,8 @@ Checked on 31 December 2026, with Docker on Windows 11:
 | What | Result |
 |---|---|
 | Server: lint, strict types, tests with PostgreSQL | 70 passed |
-| Web: contract, strict types, lint, unit tests | 15 passed |
-| Browser: 35 scenarios in Chromium, 320 to 1440 px, two separate readers, agent, MCP over HTTP, print | 35 passed |
+| Web: contract, strict types, lint, unit tests | 20 passed |
+| Browser: 38 scenarios in Chromium, 320 to 1440 px, two separate readers, agent, MCP over HTTP, print | 38 passed |
 | Start from a fresh copy of the project, on 30 December | all services healthy |
 | Open a volume, 1,000 requests in a row on one computer, on 30 December | 13 ms median, 34 ms at p99 |
 | Search by meaning with the local model | a search for an untuned piano finds the new story first |
