@@ -4,6 +4,7 @@ Construis une action publique que les deux personnages voient, et deux intention
 
 Champs importants :
 - `event` figure sur les deux couvertures. Il décrit l’action publique sans rien expliquer.
+- `voice_a` et `voice_b` : `form` dit comment ce narrateur raconte, en une phrase. Choisis deux manières différentes, qui ne figurent pas dans la liste des manières déjà employées. N’y mets aucun secret.
 - `beats` : pour chaque scène, `public` ne contient que ce que tout le monde peut observer. `a` et `b` décrivent ce que vit chaque narrateur. N’écris jamais dans `public` ou `a` un mot qui trahit le secret de B, et inversement.
 - `canon.facts` : un secret par narrateur au minimum. `tells` contient les mots français, courts et précis, dont la présence dans l’autre livre trahirait ce secret. Choisis des mots que l’autre livre n’a aucune raison d’employer.
 - `canon.rules` : les faits que personne ne peut changer. `forbidden` contient les formulations qui les contrediraient.

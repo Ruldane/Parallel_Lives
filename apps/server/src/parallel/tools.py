@@ -23,7 +23,7 @@ MEMORY = "Notre premier café sur le quai, servi dans deux tasses dépareillées
 def golden() -> list[dict[str, Any]]:
     """Texts rendered here and compared by the web tests, so both renderers stay identical."""
     cases = []
-    for number, reader in zip((1, 27, 2, 31), [*READERS, READERS[1]], strict=True):
+    for number, reader in zip((1, 27, 2, 31, 51), [*READERS, *READERS[1:]], strict=True):
         personal = Personal.model_validate({**reader, "memory": MEMORY})
         story = catalog().stories[number]
         volumes: dict[str, Any] = {

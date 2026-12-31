@@ -3,6 +3,7 @@ import type { Volume } from "../../domain/types";
 import { Button } from "../../ui/Button";
 import { ChapterPage } from "./ChapterPage";
 import "./pages.css";
+import "./string.css";
 import "./reader.css";
 
 type Props = {

@@ -1,4 +1,4 @@
-"""The 50 public fictions shipped with the project."""
+"""The public fictions shipped with the project."""
 
 import json
 from dataclasses import dataclass
@@ -17,7 +17,7 @@ class Catalog:
 
 
 def _excerpt(seed: dict[str, Any], template: dict[str, Any]) -> Story:
-    """Wrap a seed in the shared letter so that all 50 stories have the same shape."""
+    """Wrap a seed in the shared letter so that all stories have the same shape."""
     scenes = {}
     for index, side in enumerate(SIDES):
         tale = seed["right" if side == "B" else "left"]

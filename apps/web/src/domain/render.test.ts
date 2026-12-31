@@ -22,8 +22,8 @@ describe("the two clocks", () => {
 });
 
 describe("the catalog", () => {
-  it("keeps 50 stories with stable numbers", () => {
-    expect(STORIES.map((s) => s.id)).toEqual(Array.from({ length: 50 }, (_, i) => i + 1));
+  it("keeps 51 stories with stable numbers", () => {
+    expect(STORIES.map((s) => s.id)).toEqual(Array.from({ length: 51 }, (_, i) => i + 1));
   });
   it("leaves no placeholder in any text", () => {
     const all = STORIES.map((s) => [renderVolume(s, SAMPLE, "A"), renderVolume(s, SAMPLE, "B")]);

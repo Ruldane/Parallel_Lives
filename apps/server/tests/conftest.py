@@ -27,6 +27,11 @@ def croissant() -> dict[str, Any]:
 
 
 @pytest.fixture
+def piano() -> dict[str, Any]:
+    return load("stories/051-le-la-du-quatrieme.json")
+
+
+@pytest.fixture
 def sample() -> Personal:
     return Personal.model_validate(load("sample.json"))
 

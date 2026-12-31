@@ -4,7 +4,9 @@ import pytest
 
 from parallel.agent.pipeline import Meter, advance
 from parallel.agent.rehearsal_writer import RehearsalWriter
+from parallel.agent.tasks import rules
 from parallel.agent.writer import Answer, WriterError
+from parallel.catalog import catalog
 from parallel.domain.draft import Draft, Plan, packet, plan_findings
 
 
@@ -25,6 +27,20 @@ def test_a_plan_that_leaks_is_refused_before_any_writing(script, sample):
     leaky["beats"][0]["public"] += " Il craint le gel."
     found = plan_findings(Plan.model_validate(leaky), sample)
     assert [(f.code, f.side) for f in found] == [("plan_leak", "A")]
+
+
+def test_each_narrator_needs_a_manner_of_telling(script, sample):
+    for broken in (None, script["plan"]["voice_a"]["form"].upper()):
+        dull = copy.deepcopy(script["plan"])
+        dull["voice_b"]["form"] = broken
+        found = plan_findings(Plan.model_validate(dull), sample)
+        assert [(f.code, f.side) for f in found] == [("style_missing", "B")]
+
+
+def test_the_writer_receives_its_manner_and_the_guide_lists_those_already_used(plan, sample):
+    assert packet(plan, sample, "A").voice.form == plan.voice_a.form
+    novellas = [story.title for story in catalog().stories.values() if story.complete]
+    assert len(novellas) == 3 and all(title in rules("volume") for title in novellas)
 
 
 def run(draft, writer, meter):

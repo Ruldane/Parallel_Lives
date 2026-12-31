@@ -21,12 +21,16 @@ from .document import (
     Time,
 )
 from .search import has
+from .text import fold
 
 Notes = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=700)]
 Step = Literal["plan", "A", "B", "coda", "review"]
 
 
 class Voice(Strict):
+    """`form` is the manner of telling: to whom, in which shape. Drafts from before this rule have none."""
+
+    form: Line | None = None
     notices: Line
     avoids: Line
     rhythm: Line
@@ -143,9 +147,19 @@ def packet(plan: Plan, personal: Personal, side: Side) -> Packet:
     )
 
 
+def _style_findings(plan: Plan) -> list[Finding]:
+    """Every story is told in its own manner, and its two narrators do not share one."""
+    message = "Describe in voice.form how this narrator tells the story, unlike the other narrator."
+    first, second = (fold(voice.form or "") for voice in (plan.voice_a, plan.voice_b))
+    missing: list[Side] = [side for side, form in (("A", first), ("B", second)) if not form]  # type: ignore[misc]
+    if first and first == second:
+        missing = ["B"]
+    return [Finding(code="style_missing", message=message, side=side) for side in missing]
+
+
 def plan_findings(plan: Plan, personal: Personal) -> list[Finding]:
     """A plan is refused if the packet of one narrator already holds the other one's secret."""
-    found = []
+    found = _style_findings(plan)
     for side in SIDES:
         text = packet(plan, personal, side).model_dump_json(
             exclude={"your_secrets", "learned_later", "personal"}

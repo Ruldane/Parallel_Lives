@@ -25,7 +25,7 @@ def test_it_makes_no_request_and_hides_the_server_features(visit):
     assert not requests
 
 
-def test_the_fifty_stories_open_in_both_directions(visit):
+def test_every_story_opens_in_both_directions(visit):
     page = visit(OFFLINE)
     for story in content("stories.json"):
         open_story(page, story["title"])
@@ -35,7 +35,21 @@ def test_the_fifty_stories_open_in_both_directions(visit):
             assert story["title"] in text and "{" not in text
 
 
-@pytest.mark.parametrize("title", ["La Valse des heures", "Le Dernier Croissant", "Le Ruban de Bath"])
+def test_one_string_joins_the_two_volumes(visit):
+    page = visit(OFFLINE)
+    open_story(page, "Le La du quatrième")
+    expect(page.locator(".reader .half-string")).to_have_count(1)
+    page.get_by_role("button", name="Ensemble").click()
+    for scene in page.locator(".minute").all():
+        ends = [scene.locator(f".half-string.end-{side}") for side in ("A", "B")]
+        slack = [end.get_attribute("data-slack") for end in ends]
+        assert slack[0] == slack[1]
+        left, right = (end.locator(".wire").bounding_box() for end in ends)
+        assert abs(left["x"] + left["width"] - right["x"]) <= 5 and abs(left["y"] - right["y"]) < 1
+    expect(page.get_by_role("region", name="Fin commune").locator(".key")).to_have_count(2)
+
+
+@pytest.mark.parametrize("title", ["La Valse des heures", "Le Dernier Croissant", "Le La du quatrième", "Le Ruban de Bath"])
 def test_each_volume_prints_alone(visit, title):
     page = visit(OFFLINE)
     open_story(page, title)
@@ -48,3 +62,20 @@ def test_each_volume_prints_alone(visit, title):
         assert all(len(text) > 60 for text in pages[1:])
     page.get_by_label("Imprimer en A5").select_option("both")
     assert len(texts(pdf_of(page))) == 2 * (1 + scenes) + 1
+
+
+def test_the_longest_details_keep_each_string_page_on_one_sheet(visit):
+    page = visit(OFFLINE)
+    page.get_by_label("Livre I, raconté par").fill("Maximilienne-Victorine")
+    page.get_by_label("Livre II, raconté par").fill("Bartholomé-Alexandrine")
+    page.get_by_label("Tout commence à").fill("Saint-Remy-en-Bouzemont-Saint-Genest"[:36])
+    page.get_by_label("Vous vous dites souvent").fill("On garde toujours la meilleure place pour la personne qui arrive en retard."[:75])
+    page.get_by_label("Et vous n’avez jamais oublié").fill(("Le soir où nous avons traversé la ville entière sous la pluie. " * 3)[:135])
+    open_story(page, "Le La du quatrième")
+    page.get_by_label("Imprimer en A5").select_option("both")
+    assert len(texts(pdf_of(page))) == 9
+    page.emulate_media(media="print")
+    margins = page.evaluate("""() => [...document.querySelectorAll('.print-sheet .page.string')].map(sheet =>
+      Math.min(...[...sheet.querySelectorAll('.key *')].map(e => e.getBoundingClientRect().top))
+        - sheet.getBoundingClientRect().top)""")
+    assert len(margins) == 6 and min(margins) > 11, margins  # 3 mm, what a printer may trim

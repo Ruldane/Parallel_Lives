@@ -83,7 +83,7 @@ def writing_guide() -> str:
 
 @tool
 def list_stories(complete_only: bool = False) -> list[Shelf]:
-    """The 50 stories of the library: two complete novellas and 48 single scenes."""
+    """The stories of the library: complete novellas and single scenes."""
     shelf = catalog()
     return [
         Shelf(id=n, title=s.title, genre=shelf.seeds[n]["genre"], event=s.event, complete_novella=s.complete)

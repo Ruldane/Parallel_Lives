@@ -135,7 +135,7 @@ class Story(Strict):
     collection: int = Field(ge=0, le=9)
     title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=48)]
     event: Line
-    presentation: Literal["letter", "clocks", "bag"] = "letter"
+    presentation: Literal["letter", "clocks", "bag", "string"] = "letter"
     cover: Cover | None = None
     scenes: list[ScenePair] = Field(min_length=1, max_length=8)
     coda: list[Block] = Field(min_length=1, max_length=8)

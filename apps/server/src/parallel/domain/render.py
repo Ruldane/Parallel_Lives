@@ -36,7 +36,7 @@ class StoryCard(Strict):
     collection: int
     title: str
     event: str
-    presentation: Literal["letter", "clocks", "bag"]
+    presentation: Literal["letter", "clocks", "bag", "string"]
     cover: Cover | None
 
 

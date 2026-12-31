@@ -30,11 +30,17 @@ Alone, each book is a complete comedy. Side by side, the two halves of the page 
 
 <img src="docs/assets/clocks.webp" alt="La Valse des heures, both books side by side, each with its own clock">
 
+*Le La du quatrième* is a piano story. One note keeps going flat and nobody knows why. Each page shows one key and a string that leaves the paper. Put the two books together and there is one string, with a key at each end.
+
+<img src="docs/assets/string.webp" alt="Le La du quatrième, both books side by side. One piano string crosses the fold, with a different key at each end">
+
+Every complete story has its own object and its own way of telling. One is a restrained novel from 1897, one is two files full of bad faith, and in the last one a narrator talks to a piano.
+
 The interface follows the same rule. There is one vertical line on the screen, the fold. Its position says whose side you are on. When both people have finished, it moves to the middle.
 
 ## Try it
 
-**Without installing anything.** Download [`dist/index.html`](dist/index.html) and open it. One file, 50 stories, no network, no account, nothing saved. It contains both books, so it is for the person who gives, not for the people who read.
+**Without installing anything.** Download [`dist/index.html`](dist/index.html) and open it. One file, 51 stories, no network, no account, nothing saved. It contains both books, so it is for the person who gives, not for the people who read.
 
 **With private links, the agent and the MCP server.** You need Docker. No key is required.
 
@@ -140,7 +146,7 @@ sequenceDiagram
 
 **On the wire.** A link carries its token after the `#`, which browsers do not send. It then travels in a header. The database only stores its SHA-256 digest, and the web server keeps no access log.
 
-These checks compare words, not meaning. A clever paraphrase of a secret can pass, so read both books before you give them.
+These checks compare words, not meaning. A clever paraphrase of a secret can pass, and so can a contradiction between two scenes. The first real story had four, all found by reading. So read both books before you give them.
 
 ## It prints
 
@@ -148,7 +154,7 @@ A5, one book, the other, or both with the ending. The torn edge is on the right 
 
 <img src="docs/assets/print.webp" alt="Printed pages of Le Dernier Croissant, with both halves of the bag and the common ending">
 
-Sample files: [La Valse des heures](dist/Parallel_Lives_Exemple.pdf) and [Le Dernier Croissant](dist/Parallel_Lives_Croissant.pdf). An invited reader can only print their own book.
+Sample files: [La Valse des heures](dist/Parallel_Lives_Exemple.pdf), [Le Dernier Croissant](dist/Parallel_Lives_Croissant.pdf) and [Le La du quatrième](dist/Parallel_Lives_Piano.pdf). An invited reader can only print their own book.
 
 ## Architecture
 
@@ -206,8 +212,8 @@ If Docker answers "all predefined address pools have been fully subnetted", it h
 <details>
 <summary><b>Add a story by hand</b></summary>
 
-1. Add a line to `content/stories.txt` and rebuild the catalog with `python content/build_catalog.py`. Numbers never change once published.
-2. For a complete novella, copy `content/stories/027-le-dernier-croissant.json`. Its `canon` lists the secrets, the objects and the clocks.
+1. Add a line at the end of `content/stories.txt`, under a repeated genre line, and rebuild the catalog with `python content/build_catalog.py`. Numbers never change once published.
+2. For a complete novella, copy `content/stories/027-le-dernier-croissant.json`. Its `canon` lists the secrets, the objects and the clocks. Give it a manner of telling that no other story uses, and add that manner to `content/prompts/guide.md`.
 3. Check it:
 
    ```bash
@@ -240,26 +246,26 @@ npm --prefix apps/web run types
 
 ## What was checked, and what was not
 
-Checked on 30 December 2026, with Docker on Windows 11:
+Checked on 31 December 2026, with Docker on Windows 11:
 
 | What | Result |
 |---|---|
-| Server: lint, strict types, tests with PostgreSQL | 67 passed |
-| Web: contract, strict types, lint, unit tests | 12 passed |
-| Browser: 26 scenarios in Chromium, 320 to 1440 px, two separate readers, agent, MCP over HTTP, print | 26 passed |
-| Start from a fresh copy of the project | all services healthy |
-| Open a volume, 1,000 requests in a row on one computer | 13 ms median, 34 ms at p99 |
-| Search by meaning with the local model | starts and answers |
-| Cost of model calls | 0 |
+| Server: lint, strict types, tests with PostgreSQL | 70 passed |
+| Web: contract, strict types, lint, unit tests | 13 passed |
+| Browser: 29 scenarios in Chromium, 320 to 1440 px, two separate readers, agent, MCP over HTTP, print | 29 passed |
+| Start from a fresh copy of the project, on 30 December | all services healthy |
+| Open a volume, 1,000 requests in a row on one computer, on 30 December | 13 ms median, 34 ms at p99 |
+| Search by meaning with the local model | a search for an untuned piano finds the new story first |
+| Paid model calls made by the app | 0 |
 
 Not checked, or not built:
 
-- **No paid or subscription call was made.** The Anthropic and Claude Code engines were tested against local stand ins that answer like the real ones. Your first real story will also be the first real call.
-- Claude Code was connected to the MCP server and saw it as healthy. Codex accepted the configuration. The full order of tools was played by a test client over HTTP, not by a live conversation.
+- **The agent inside the app has not written a real story yet.** Its Anthropic and Claude Code engines were tested against local stand ins that answer like the real ones. Your first story there will also be its first real call.
+- *Le La du quatrième* was planned in a Claude Code session and written through the MCP tools, one book per subagent, then rewritten in the same session for the library. That session called the server through a small script. Codex accepted the configuration, but no Codex conversation was run.
 - No physical copy was printed. The PDF pages were inspected on screen.
 - There is no OpenAI engine inside the app. Codex works through MCP.
 - There are no accounts and no payment. Whoever holds a link can open that book. The ports listen on this computer only. Before you put it on the internet, add HTTPS, rate limits and a real database password.
-- Two stories are complete. The other 48 are single scenes.
+- Three stories are complete. The other 48 are single scenes.
 
 ## Privacy
 

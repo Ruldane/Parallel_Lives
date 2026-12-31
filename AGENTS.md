@@ -5,6 +5,8 @@ Read README.md, PARALLEL_LIVES_PLAN.md and docs/PROMPTS.md. Inspect the checkout
 ## Product invariants
 
 - Each book must work on its own. Both books share the same observable history. The second viewpoint must reinterpret at least one action through new information.
+- Every story has its own writing style, not only its own subject. Follow `content/prompts/guide.md` and add the manner of each new library story to it.
+- Story numbers never change. New stories are added after the 50 authored seeds, at the end of `content/stories.txt`.
 - Preserve the 50 authored seeds, the 10 collections, the six-scene demonstration and local print path. The current demo intentionally contains both viewpoints. Never present it as a confidential production reader.
 - Distinguish approved memories, exact quotes, proposed fictional transformations, narrator beliefs and private facts. Never assert a fictional character’s thoughts as the actual thoughts of a real person.
 - Keep the browser-only path functional without accounts, network calls or API keys. Do not log, persist or share reader memories by default. Never send an invitation, submit an order or start a paid generation without the required user action.

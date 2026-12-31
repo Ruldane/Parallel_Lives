@@ -1,15 +1,16 @@
-// The 50 public fictions. They ship with the interface, so the studio works without a network.
+// The public fictions. They ship with the interface, so the studio works without a network.
 import excerpt from "@content/excerpt.json";
 import sample from "@content/sample.json";
 import seeds from "@content/stories.json";
 import valse from "@content/stories/001-la-valse-des-heures.json";
 import croissant from "@content/stories/027-le-dernier-croissant.json";
+import piano from "@content/stories/051-le-la-du-quatrieme.json";
 import type { Block, Personal, Scene, Side, Story } from "./types";
 
 type Seed = (typeof seeds)[number];
 
 export const SAMPLE: Personal = sample;
-const novellas = new Map([valse, croissant].map((s) => [s.id, s as unknown as Story]));
+const novellas = new Map([valse, croissant, piano].map((s) => [s.id, s as unknown as Story]));
 
 function scene(seed: Seed, side: Side): Scene {
   const tale = side === "A" ? seed.left : seed.right;

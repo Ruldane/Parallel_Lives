@@ -1,4 +1,4 @@
-"""Rank the 50 public stories by meaning. It never receives a reader's memory."""
+"""Rank the public stories by meaning. It never receives a reader's memory."""
 
 import json
 from collections.abc import AsyncIterator
@@ -18,7 +18,7 @@ async def load(app: FastAPI) -> AsyncIterator[None]:
     encoder = SentenceTransformer("/model", local_files_only=True, trust_remote_code=False, device="cpu")
     texts = [f"passage: {s['title']} {s['genre']} {s['event']}" for s in STORIES]
     app.state.vectors = encoder.encode(texts, normalize_embeddings=True, batch_size=8)
-    if app.state.vectors.shape != (50, 384):
+    if app.state.vectors.shape != (len(STORIES), 384):
         raise RuntimeError("Unexpected corpus or model")
     app.state.encoder = encoder
     yield

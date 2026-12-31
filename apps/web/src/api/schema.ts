@@ -648,7 +648,7 @@ export interface components {
              * @default letter
              * @enum {string}
              */
-            presentation: "letter" | "clocks" | "bag";
+            presentation: "letter" | "clocks" | "bag" | "string";
             cover?: components["schemas"]["Cover"] | null;
             /** Scenes */
             scenes: components["schemas"]["ScenePair"][];
@@ -673,7 +673,7 @@ export interface components {
              * Presentation
              * @enum {string}
              */
-            presentation: "letter" | "clocks" | "bag";
+            presentation: "letter" | "clocks" | "bag" | "string";
             cover: components["schemas"]["Cover"] | null;
         };
         /** StoryKey */

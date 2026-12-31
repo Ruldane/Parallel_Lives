@@ -10,11 +10,13 @@
       "foil": "#f3e6c4"
     },
     "voice_a": {
+      "form": "Un rapport d’enquête à la première personne, pièce après pièce.",
       "notices": "Les indices, les détails, les contradictions.",
       "avoids": "D’admettre pourquoi cette plante compte.",
       "rhythm": "Des phrases courtes, un ton d’enquête."
     },
     "voice_b": {
+      "form": "Le récit d’une nuit, raconté après coup à une personne qui rit déjà.",
       "notices": "Les gestes et le ridicule de la situation.",
       "avoids": "D’expliquer ce qui a été fait pour quelqu’un.",
       "rhythm": "Des phrases souples, une chute à la fin."

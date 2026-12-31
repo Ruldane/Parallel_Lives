@@ -1,5 +1,6 @@
 import type { Rendered, Side, Volume } from "../../domain/types";
 import { ClockFace } from "./compositions/ClockFace";
+import { HalfString } from "./compositions/HalfString";
 import { tornEdge } from "./compositions/tear";
 import { TornHalf } from "./compositions/TornHalf";
 
@@ -39,6 +40,16 @@ function JoinedBag({ A, B }: { A: Volume; B: Volume }) {
   );
 }
 
+/** The whole string, seen for the first time: two keys were turning it. */
+function WholeString() {
+  return (
+    <div className="joined string-pair">
+      <HalfString side="A" pitch="un peu bas" />
+      <HalfString side="B" pitch="un peu bas" />
+    </div>
+  );
+}
+
 /** The joined bag already shows the phrase, so its plain copy is kept for screen readers only. */
 function classOf(block: Rendered, bag: boolean): string | undefined {
   if (block.kind !== "quote") return undefined;
@@ -51,6 +62,7 @@ export function Coda({ A, B, coda }: { A: Volume; B: Volume; coda: Rendered[] })
     <section className="coda" aria-label="Fin commune" data-testid="coda">
       {look === "clocks" && <TwoClocks A={A} B={B} />}
       {look === "bag" && <JoinedBag A={A} B={B} />}
+      {look === "string" && <WholeString />}
       {coda.map((block, index) => (
         <p key={index} className={classOf(block, look === "bag")}>
           {block.text}

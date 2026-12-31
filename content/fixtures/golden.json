@@ -827,5 +827,320 @@
     "lines": []
    }
   ]
+ },
+ {
+  "story": 51,
+  "personal": {
+   "a": "Yann",
+   "b": "Œdipe",
+   "place": "Orléans",
+   "phrase": "Extraordinairement vôtre, toujours et partout",
+   "memory": "Notre premier café sur le quai, servi dans deux tasses dépareillées."
+  },
+  "A": {
+   "story": {
+    "id": 51,
+    "collection": 5,
+    "title": "Le La du quatrième",
+    "event": "Un jeudi soir, la seule fausse note d’un vieux piano a disparu.",
+    "presentation": "string",
+    "cover": {
+     "ink_a": "#1b2f4b",
+     "ink_b": "#6a2418",
+     "foil": "#f5e6c0"
+    }
+   },
+   "side": "A",
+   "narrator": "Yann",
+   "other": "Œdipe",
+   "place": "Orléans",
+   "chapters": [
+    {
+     "title": "Andante",
+     "time": "17:50",
+     "mark": "un peu bas",
+     "clock": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "Une roue de vélo voilée, des assiettes qu’on empilait au rez-de-chaussée : à Orléans, ce jeudi de novembre, la rue faisait ses bruits de six heures moins dix, et par-dessus, derrière la fenêtre du quatrième, quelqu’un frappait un la, le la du milieu, encore et encore, comme on appelle une personne qui a le dos tourné. De si loin, derrière une vitre, une note n’a pas encore de hauteur.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Je connaissais ce la mieux que ma propre sonnette. Tous les premiers jeudis du mois, je montais les quatre étages sans ascenseur pour lui rendre sa hauteur, et tous les mois il était redescendu, seul de tout le clavier, plus bas que ne le voulaient la saison et l’âge du bois.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Une part de cette chute était à moi. À la fin de chaque visite, avant de refermer le piano, je détendais la corde d’un souffle, si peu que l’oreille met des semaines à s’en plaindre, puis j’essuyais les touches et je disais au mois prochain. Cela durait depuis presque un an, et la corde me rendait bien plus que je ne lui avais pris.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Dans l’escalier, la quatrième marche grinçait, la onzième lui répondait un ton plus haut, et entre les deux j’avais l’habitude de ne penser à rien. Cette fois, il m’est revenu ceci :",
+       "lines": []
+      },
+      {
+       "kind": "quote",
+       "text": "Notre premier café sur le quai, servi dans deux tasses dépareillées.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "La marche suivante, je ne l’ai pas entendue, ni celles d’après. Mes outils battaient contre ma hanche, j’allais deux fois trop vite, et quand j’ai sonné, avec de l’avance pour la première fois, il restait encore dans l’escalier un peu du bruit de ma course.",
+       "lines": []
+      }
+     ]
+    },
+    {
+     "title": "Silence",
+     "time": "18:00",
+     "mark": "juste",
+     "clock": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "Œdipe m’a laissé la place. Sous moi le tabouret fermait mal, il claquait un peu, un petit bruit de bois que je n’avais jamais entendu dans cette pièce et que j’ai rangé avec les autres. J’ai posé un doigt sur le la.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Il était juste.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Je l’ai rejoué, puis rejoué encore, en le laissant chaque fois s’éteindre jusqu’au bout, parce qu’une note fausse finit toujours par trembler, et celle-là ne tremblait pas. Je savais pourtant dans quel état j’avais quitté cette corde. Quelqu’un était donc venu, quelqu’un dont l’oreille valait mieux que la mienne, et Œdipe, derrière moi, cherchait sans doute comment me le dire.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Œdipe a posé deux tasses sur la table. L’une a sonné clair, l’autre un peu moins, puis il n’y a plus rien eu, et dans ce rien Œdipe a dit :",
+       "lines": []
+      },
+      {
+       "kind": "quote",
+       "text": "Extraordinairement vôtre, toujours et partout",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "J’avais entendu ces mots dans bien des pièces et sur bien des tons. Ce soir-là, ils avaient la douceur des portes qu’on referme sans les claquer. J’ai fait oui de la tête, j’ai bouclé ma trousse, dont le métal n’avait jamais fait autant de bruit, et mon café est resté à fumer tout seul.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Sur le couvercle du piano, j’ai laissé ma clé d’accord, le manche de buis tourné vers la porte, comme on laisse une lampe allumée dans une maison où l’on compte revenir. Puis j’ai descendu les quatre étages. Aucune marche n’a grincé, ou bien je n’écoutais plus.",
+       "lines": []
+      }
+     ]
+    },
+    {
+     "title": "Reprise",
+     "time": "19:15",
+     "mark": "trop bas",
+     "clock": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "J’ai marché une heure sans écouter la ville, ce qui ne m’arrive jamais, et à sept heures et quart j’étais de nouveau sous la fenêtre du quatrième. Elle était grande ouverte. Il gelait presque.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Au troisième étage, ma main s’est arrêtée sur la rampe. Une note descendait vers moi par la cage de l’escalier, elle passait sous les portes, elle faisait frémir la vitre du palier, et c’était un la trop bas, si bas, si franchement malheureux que n’importe qui dans mon métier aurait couru le secourir. J’ai attendu. On l’a rejoué, tout doucement, et je n’ai pas souvenir d’avoir entendu un son plus aimable.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "La porte aussi était ouverte.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "« La clé est là, je n’y ai pas touché », a dit Œdipe avant que j’aie ouvert la bouche.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Elle était bien là, sur le couvercle, à ceci près que le manche regardait maintenant la fenêtre. Un piano qu’on joue fort déplace de petites choses. Cette explication m’a suffi.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Nous avons partagé le tabouret, qui n’est pas fait pour deux. Épaule contre épaule, j’ai joué la note, je l’ai écoutée s’enfoncer et se perdre, et j’ai annoncé, de la voix que je garde pour les instruments très atteints, qu’un cas pareil demandait une visite par semaine. Œdipe a soupiré, puis m’a récité ses jeudis l’un après l’autre. Aucun n’était pris.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "J’ai rejoué le la, pour le seul plaisir de l’entendre faux. Sur la table, dans ma tasse froide, le café a fait des ronds.",
+       "lines": []
+      }
+     ]
+    }
+   ]
+  },
+  "B": {
+   "story": {
+    "id": 51,
+    "collection": 5,
+    "title": "Le La du quatrième",
+    "event": "Un jeudi soir, la seule fausse note d’un vieux piano a disparu.",
+    "presentation": "string",
+    "cover": {
+     "ink_a": "#1b2f4b",
+     "ink_b": "#6a2418",
+     "foil": "#f5e6c0"
+    }
+   },
+   "side": "B",
+   "narrator": "Œdipe",
+   "other": "Yann",
+   "place": "Orléans",
+   "chapters": [
+    {
+     "title": "Toi qui as des dents",
+     "time": "17:40",
+     "mark": "un peu bas",
+     "clock": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "Tu peux sourire de toutes tes dents, mon vieux, je vais te la raconter quand même, cette soirée, parce que tu y étais et que tu n’as rien compris.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "C’était en novembre, à Orléans, un premier jeudi du mois, le jour où Yann monte nos quatre étages sans ascenseur pour te soigner le la. Rien que le la. Tout le reste, chez toi, se porte comme un charme, et c’est bien notre malheur à tous les deux : on ne fait pas venir Yann pour un charme.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Alors tu sais ce que je fais. Chaque mois, quand la porte d’en bas a claqué, j’ouvre le tabouret, je sors la vieille clé que j’ai trouvée à la brocante, et je te détends la corde, vers la gauche, tout doux, pour que tu aies mal à temps. Tu ne m’en as jamais voulu. Ou tu ne l’as jamais dit.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Seulement, ce mois-là, j’avais oublié, et à six heures moins vingt tu étais encore presque juste. J’ai posé la clé sur ta cheville, et voilà que m’est revenue cette histoire que Yann connaît aussi bien que moi.",
+       "lines": []
+      },
+      {
+       "kind": "quote",
+       "text": "Notre premier café sur le quai, servi dans deux tasses dépareillées.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Ma main a tourné pendant que j’y pensais. De quel côté, tu l’as senti avant moi, et tu aurais pu prévenir. Je t’ai frappé le la une fois, trois fois, dix fois, l’oreille collée contre ton bois, et comme d’habitude je n’ai pas su si c’était beau ou si c’était faux. On a sonné. J’ai jeté la clé sous les partitions et refermé le tabouret si fort que, depuis, il ne ferme plus droit.",
+       "lines": []
+      }
+     ]
+    },
+    {
+     "title": "Traître",
+     "time": "18:00",
+     "mark": "juste",
+     "clock": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "Tu te rappelles le silence ? Yann a posé un doigt sur toi, un seul, et d’ordinaire il y a ce petit pli qui lui vient au coin de la bouche, celui que j’attends depuis le matin. J’ai attendu. Pas de pli. Yann t’a rejoué, et rejoué encore, et son visage n’a plus rien dit du tout. Tu étais juste, espèce de traître.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "C’est là que ma main s’est souvenue. Elle avait tourné dans le mauvais sens. À droite. Et à droite, la corde se tend, la note remonte. En un an de sabotage, je n’avais réussi qu’une chose, et c’était de te guérir.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "J’ai cru lire ce que pensait Yann : plus de note à reprendre, plus d’étages à monter, quelle bonne nouvelle. J’ai posé deux tasses sur la table, parce que personne ne part devant une tasse pleine. Tu as vu que si. La trousse se refermait déjà, alors j’ai dit notre phrase, celle qui marche toujours.",
+       "lines": []
+      },
+      {
+       "kind": "quote",
+       "text": "Extraordinairement vôtre, toujours et partout",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Dans ma bouche, ça voulait dire reste. Yann a fait oui de la tête, et la porte s’est refermée, et nous avons compté ses pas, toi et moi, jusqu’en bas.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Et puis j’ai vu ce que tu portais sur le dos. Une clé au manche de buis, dix fois plus belle que la mienne. Yann avait laissé sa clé. Un oubli, ai-je pensé, et je t’ai regardé, et je crois bien que l’idée vient de toi.",
+       "lines": []
+      }
+     ]
+    },
+    {
+     "title": "Plus fort",
+     "time": "18:20",
+     "mark": "trop bas",
+     "clock": null,
+     "blocks": [
+      {
+       "kind": "text",
+       "text": "Pour la suite, je te demande pardon. J’ai pris la clé de Yann, j’ai répété gauche, gauche, gauche, pour que nous soyons bien d’accord, et j’ai tourné. Tu es descendu d’un coup. J’ai tourné encore un peu, tant que j’y étais, et tu as sonné comme une casserole au fond d’un puits.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "J’ai remis la clé à sa place, exactement, tu m’es témoin. Le manche, de quel côté, ne me demande pas.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Ensuite j’ai ouvert la fenêtre, puis la porte, il faisait un froid de loup, et je t’ai joué. Plus fort. Encore. Pendant presque une heure, nous avons donné à cet immeuble le la le plus faux de son histoire, et quand le troisième a tapé au plafond, il tapait en mesure, ce que j’ai pris pour un encouragement.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Et un pas s’est arrêté dans l’escalier. Tu l’as entendu aussi, ne dis pas non. Je t’ai joué une dernière fois, tout bas, comme on glisse un mot sous une porte.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "« La clé est là, je n’y ai pas touché », ai-je dit, et Yann n’avait encore rien demandé.",
+       "lines": []
+      },
+      {
+       "kind": "text",
+       "text": "Nous avons partagé le tabouret. Un doigt sur toi, un seul, et le petit pli est revenu. Yann a parlé d’un cas grave, d’une visite par semaine. J’ai soupiré, pour la forme, et j’ai compté mes jeudis à voix haute. Toi, tu tremblais encore, avec sur le dos la clé que Yann n’a pas reprise.",
+       "lines": []
+      }
+     ]
+    }
+   ]
+  },
+  "coda": [
+   {
+    "kind": "text",
+    "text": "Chaque jeudi, Yann monte quatre étages pour un la un peu bas.",
+    "lines": []
+   },
+   {
+    "kind": "text",
+    "text": "En janvier, le tabouret ne fermait plus du tout.",
+    "lines": []
+   },
+   {
+    "kind": "text",
+    "text": "On y voyait deux clés, posées côte à côte sur les partitions.",
+    "lines": []
+   },
+   {
+    "kind": "text",
+    "text": "Personne n’a posé la question.",
+    "lines": []
+   },
+   {
+    "kind": "text",
+    "text": "Sur la table, les deux tasses étaient vides.",
+    "lines": []
+   }
+  ]
  }
 ]

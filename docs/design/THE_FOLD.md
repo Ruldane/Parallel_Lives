@@ -45,6 +45,18 @@ Two compositions were considered for the second one:
 
 The register would have been a new coat of paint on the letter. The bag makes the buyer's sentence necessary to the plot.
 
+**Le La du quatrième, one string.** Each page shows one tuning key and half of a piano string, which leaves the paper toward the other volume. The string hangs lower when the note is flat and is straight when it is in tune. Side by side, the halves meet at the fold and the reader sees two keys for the first time. The text is set in Cormorant with paragraph indents instead of gaps, because one narrator speaks in long breaths and the other talks without stopping.
+
+| | One string (built) | Keyboard (rejected) |
+|---|---|---|
+| Object | half a string and its key | a column of piano keys, one of them lowered |
+| Reveal | one string had a key at each end | none, both volumes show the same keys |
+| In grayscale, next to the others | a line that leaves the page, italic titles, indented text | a second vertical split, which the fold forbids |
+
+## Every story has its own writing
+
+A new subject is not a new story. `voice.form` says how each narrator tells it, the plan is refused without it, and `content/prompts/guide.md` lists the manners already used.
+
 ## Rules
 
 - The reading column never moves between two pages.

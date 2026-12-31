@@ -89,6 +89,6 @@ def test_errors_never_repeat_reader_text(client, sample):
 
 def test_public_catalog_keeps_the_secret(client):
     shelf = client.get("/api/v1/stories")
-    assert len(shelf.json()) == 50 and shelf.headers["cache-control"] == "no-store"
-    assert sum(s["complete"] for s in shelf.json()) == 2
+    assert len(shelf.json()) == 51 and shelf.headers["cache-control"] == "no-store"
+    assert sum(s["complete"] for s in shelf.json()) == 3
     assert "payé l’horloger" not in shelf.text

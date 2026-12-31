@@ -10,7 +10,7 @@ def codes(story, personal=None):
     return {finding.code for finding in check(story, personal)}
 
 
-@pytest.mark.parametrize("name", ["valse", "croissant"])
+@pytest.mark.parametrize("name", ["valse", "croissant", "piano"])
 def test_authored_novellas_are_clean(name, request, sample):
     story = Story.model_validate(request.getfixturevalue(name))
     assert check(story, sample) == []

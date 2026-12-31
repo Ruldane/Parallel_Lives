@@ -2,6 +2,7 @@ import type { Rendered, Volume } from "../../domain/types";
 import { ChapterPage } from "./ChapterPage";
 import { Coda } from "./Coda";
 import "./pages.css";
+import "./string.css";
 import "./parallel.css";
 
 /** Both books on the same line, minute by minute, then the common ending. */

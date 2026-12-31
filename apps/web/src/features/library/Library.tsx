@@ -18,7 +18,9 @@ function search(query: string, collection: number | null): Story[] {
   });
 }
 
-/** Fifty pairs of spines on a shelf. A click puts the two books back on the desk. */
+const NOVELLAS = new Intl.ListFormat("fr").format(STORIES.filter(isComplete).map((story) => story.title));
+
+/** Pairs of spines on a shelf. A click puts the two books back on the desk. */
 export function Library() {
   usePlaceSeam(HIDDEN);
   const { choose, story: chosen, storyKey } = useStudio();
@@ -32,10 +34,10 @@ export function Library() {
   };
   return (
     <div className="library">
-      <h1>Cinquante moments, cent livres</h1>
+      <h1>Chaque moment a deux livres</h1>
       <p className="lead">
-        Deux nouvelles sont complètes : La Valse des heures et Le Dernier Croissant. Les autres sont des
-        extraits d’une scène, prêts à être développés.
+        Nouvelles complètes : {NOVELLAS}. Les autres histoires sont des extraits d’une scène, prêts à être
+        développés.
       </p>
       <div className="filters">
         <label>

@@ -42,7 +42,7 @@ def test_one_volume_never_holds_the_other(valse, sample):
 
 
 def test_every_story_of_the_catalog_renders_for_both_sides(sample):
-    assert len(catalog().stories) == 50
+    assert list(catalog().stories) == list(range(1, 52))
     for story in catalog().stories.values():
         for side in ("A", "B"):
             volume = render_volume(story, sample, side)

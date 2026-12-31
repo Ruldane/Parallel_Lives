@@ -7,7 +7,7 @@ The full product vision is in [PARALLEL_LIVES_PLAN.md](../PARALLEL_LIVES_PLAN.md
 | Step | Result | Proof |
 |---|---|---|
 | 1. Split | `apps/web`, `apps/server`, `content` | each side builds and tests alone |
-| 2. Stories as data | two complete novellas and 48 scenes in one format | Python and TypeScript render the same text from the same file |
+| 2. Stories as data | three complete novellas and 48 scenes in one format | Python and TypeScript render the same text from the same file |
 | 3. Continuity checks | leaks, altered quotes, impossible objects, the two clocks | failing tests written first |
 | 4. Private gift | three links, one volume per reader, gated ending | tests against PostgreSQL and with two separate browsers |
 | 5. MCP server | write, check and publish a story from Claude Code or Codex | a full story published over HTTP in a test |
@@ -15,10 +15,16 @@ The full product vision is in [PARALLEL_LIVES_PLAN.md](../PARALLEL_LIVES_PLAN.md
 | 7. The fold | one seam organizes the whole interface | keyboard, 320 to 1440 px, reduced motion |
 | 8. Docker | every service, test and PDF runs in Compose | recorded results in the README |
 
+## Slice 2: a first real story. Built on 2026-12-31
+
+*Le La du quatrième*, number 51, was written through the MCP tools with one subagent per narrator, then rewritten so that it does not sound like the other comedy. It has its own composition. Each plan must now describe how each narrator tells the story.
+
+What it taught: no secret leaked, but the two books contradicted each other four times on visible gestures. The word checks cannot see that.
+
 ## Next slices
 
-1. A first real story with each engine, read by a person, to tune the prompts and measure the cost.
-2. A composition of its own for the next long story, starting with one of the 48 scenes.
+1. A review that reads the two books together and reports contradictions, for the agent and for MCP clients.
+2. A first real story with each engine of the app, read by a person, to measure the cost.
 3. Private memories with approvals, then retrieval limited to the approved ones.
 4. One PDF per volume for a printer, then a physical proof.
 5. Accounts, payment and orders.

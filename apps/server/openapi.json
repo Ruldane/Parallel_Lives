@@ -1010,7 +1010,6 @@
       "anyOf": [
        {
         "type": "integer",
-        "maximum": 50.0,
         "minimum": 1.0
        },
        {
@@ -1639,7 +1638,8 @@
       "enum": [
        "letter",
        "clocks",
-       "bag"
+       "bag",
+       "string"
       ],
       "title": "Presentation",
       "default": "letter"
@@ -1736,7 +1736,8 @@
       "enum": [
        "letter",
        "clocks",
-       "bag"
+       "bag",
+       "string"
       ],
       "title": "Presentation"
      },

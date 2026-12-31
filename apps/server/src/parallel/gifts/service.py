@@ -18,7 +18,7 @@ from ..store.stories import story_by_key
 class GiftRequest(Strict):
     """Either a story of the catalog or the private key of a story you had written."""
 
-    story_id: int | None = Field(default=None, ge=1, le=50)
+    story_id: int | None = Field(default=None, ge=1)
     story_key: str | None = Field(default=None, min_length=20, max_length=100)
     personal: Personal
 
@@ -67,7 +67,10 @@ class Together(Strict):
 
 def _find_story(request: GiftRequest) -> Story:
     if request.story_id and not request.story_key:
-        return catalog().stories[request.story_id]
+        story = catalog().stories.get(request.story_id)
+        if story is None:
+            raise Problem("unknown_story", 404)
+        return story
     if not request.story_key or request.story_id:
         raise Problem("choose_one_story", 422)
     with transaction() as db:

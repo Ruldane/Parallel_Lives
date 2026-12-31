@@ -598,5 +598,17 @@
     "left": "Je pensais que {b} avait inventé de nouvelles règles pour gagner. Toutes mes étoiles glissaient vers le bord de la table.",
     "right": "J’orientais les cartes vers la fenêtre. Je voulais que {a} voie le chemin que les étoiles prenaient pour rentrer chez elles.",
     "joint": "Ils ont gardé une carte blanche pour dessiner les prochaines étoiles de passage."
+  },
+  {
+    "id": 51,
+    "collection": 5,
+    "genre": "Comédie romantique",
+    "motif": "Une enseigne, une table de café et deux tasses dépareillées.",
+    "voice": "Deux versions malicieuses de la même catastrophe.",
+    "title": "Le La du quatrième",
+    "event": "Un jeudi soir, la seule fausse note d’un vieux piano a disparu.",
+    "left": "Le la était juste. {b} avait donc trouvé une meilleure oreille que la mienne, et cherchait comment me le dire.",
+    "right": "J’avais tourné la cheville du mauvais côté. En voulant faire revenir {a}, je venais de réparer le piano.",
+    "joint": "Dans le tabouret, deux clés étaient posées côte à côte."
   }
 ]

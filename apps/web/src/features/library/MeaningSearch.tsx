@@ -4,7 +4,7 @@ import { explain } from "../../api/messages";
 import { storyById } from "../../domain/catalog";
 import { Button } from "../../ui/Button";
 
-/** Optional search by meaning. The local model reads the query and the 50 public summaries only. */
+/** Optional search by meaning. The local model reads the query and the public summaries only. */
 export function MeaningSearch({ query, onOpen }: { query: string; onOpen: (id: number) => void }) {
   const search = useMutation({ mutationFn: () => api.discover(query) });
   return (
