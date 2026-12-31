@@ -1,6 +1,6 @@
 # Parallel Lives · project instructions
 
-Read README.md, PARALLEL_LIVES_PLAN.md and docs/PROMPTS.md. Inspect the checkout before making assumptions. Preserve user edits. Keep source identifiers and technical comments in English. Maintain French as the primary editorial and UI locale.
+To install, start or host the project, or to write a story through MCP, follow docs/RUN_IT.md. To change it, read README.md, PARALLEL_LIVES_PLAN.md and docs/PROMPTS.md. Inspect the checkout before making assumptions. Preserve user edits. Keep source identifiers and technical comments in English. Maintain French as the primary editorial and UI locale.
 
 ## Product invariants
 

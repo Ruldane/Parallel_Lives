@@ -57,6 +57,8 @@ Open <http://localhost:4370>.
 
 <img src="docs/assets/phone.webp" width="720" alt="The studio, the library and the reader on a phone">
 
+**On a server, or by an agent.** Clone the repository, open Claude Code or Codex in it and say: "Read docs/RUN_IT.md and make it run." [That page](docs/RUN_IT.md) has every command, what to expect after each one, and what to do on a server.
+
 The interface and the stories are in French. The code and this documentation are in English.
 
 ## Three ways to write a story
@@ -205,7 +207,7 @@ Everything runs in containers.
 | Sample PDFs, into `exports/` | `docker compose --profile print run --build --rm print` |
 | Stop | `docker compose down` |
 
-If Docker answers "all predefined address pools have been fully subnetted", it has no free network left. Stop a project you no longer need, then start again.
+If Docker answers "all predefined address pools have been fully subnetted", it has no free network left. Stop a project you no longer need, or [give this one its own range](docs/RUN_IT.md#when-something-fails).
 
 `docker compose down` keeps the gifts. Adding `--volumes` erases them for good.
 
