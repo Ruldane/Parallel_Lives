@@ -30,9 +30,9 @@ Alone, each book is a complete comedy. Side by side, the two halves of the page 
 
 <img src="docs/assets/clocks.webp" alt="La Valse des heures, both books side by side, each with its own clock">
 
-*Le La du quatrième* is a piano story. One note keeps going flat and nobody knows why. Each page shows one key and a string that leaves the paper. Put the two books together and there is one string, with a key at each end.
+*Le La du quatrième* is a piano story. One note keeps going flat and nobody knows why. Each page holds a tuning key and half of the note, drawn with threads. You can play it. You can turn the key, and the note tangles while the title sags. Then it goes back by itself. Put the two books together and you see why: someone is holding the other key.
 
-<img src="docs/assets/string.webp" alt="Le La du quatrième, both books side by side. One piano string crosses the fold, with a different key at each end">
+<img src="docs/assets/string-moves.webp" alt="Le La du quatrième, both books side by side. The left key turns, the note drawn with threads tangles and the titles sag. Then the right key turns by itself and the note is true again">
 
 Every complete story has its own object and its own way of telling. One is a restrained novel from 1897, one is two files full of bad faith, and in the last one a narrator talks to a piano.
 
@@ -251,8 +251,8 @@ Checked on 31 December 2026, with Docker on Windows 11:
 | What | Result |
 |---|---|
 | Server: lint, strict types, tests with PostgreSQL | 70 passed |
-| Web: contract, strict types, lint, unit tests | 13 passed |
-| Browser: 29 scenarios in Chromium, 320 to 1440 px, two separate readers, agent, MCP over HTTP, print | 29 passed |
+| Web: contract, strict types, lint, unit tests | 15 passed |
+| Browser: 35 scenarios in Chromium, 320 to 1440 px, two separate readers, agent, MCP over HTTP, print | 35 passed |
 | Start from a fresh copy of the project, on 30 December | all services healthy |
 | Open a volume, 1,000 requests in a row on one computer, on 30 December | 13 ms median, 34 ms at p99 |
 | Search by meaning with the local model | a search for an untuned piano finds the new story first |

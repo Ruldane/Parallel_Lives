@@ -45,13 +45,20 @@ Two compositions were considered for the second one:
 
 The register would have been a new coat of paint on the letter. The bag makes the buyer's sentence necessary to the plot.
 
-**Le La du quatrième, one string.** Each page shows one tuning key and half of a piano string, which leaves the paper toward the other volume. The string hangs lower when the note is flat and is straight when it is in tune. Side by side, the halves meet at the fold and the reader sees two keys for the first time. The text is set in Cormorant with paragraph indents instead of gaps, because one narrator speaks in long breaths and the other talks without stopping.
+**Le La du quatrième, a note you can see.** The page is an instrument. A tuning key holds 52 threads, drawn from the harmonics of a piano string. A true note is one clean wave. A flat one is several waves that disagree, which is also what a tuner listens for. The threads run off the paper, cross the tinted margin and stop at the fold.
 
-| | One string (built) | Keyboard (rejected) |
-|---|---|---|
-| Object | half a string and its key | a column of piano keys, one of them lowered |
-| Reveal | one string had a key at each end | none, both volumes show the same keys |
-| In grayscale, next to the others | a line that leaves the page, italic titles, indented text | a second vertical split, which the fold forbids |
+- **Hear it.** A touch plays the la, true or flat, made of sine waves in the browser. Nothing is loaded and nothing plays by itself.
+- **Turn it.** The key can be dragged or moved with the arrows. The threads tangle, and the title sags, because each word hangs like a string.
+- **The secret.** A moment after the last turn, the note goes back to where it was. In a single volume nobody knows why. Side by side, the other key is seen turning. This is the plot, and the reader finds it with their hands.
+- **The covers** hold one gold drawing, half on each book.
+
+Only odd harmonics are used. They are level in the middle of the string, so the two halves are always one curve. Paper keeps the drawing at rest. Reduced motion keeps the sound and the new position, without the movement.
+
+| | The note (built) | One plain string (first version, replaced) | Keyboard (rejected) |
+|---|---|---|---|
+| Object | half a drawn note and its key | half a line and its key | a column of piano keys |
+| Reveal | the other key turns, the drawing closes | there is a key at each end | none |
+| In grayscale, next to the others | a large woven shape that leaves the page | a letter with a line on top | a second vertical split, which the fold forbids |
 
 ## Every story has its own writing
 

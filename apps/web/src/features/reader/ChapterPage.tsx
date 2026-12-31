@@ -2,7 +2,7 @@ import type { Chapter, Side, StoryCard } from "../../domain/types";
 import { BagPage } from "./compositions/BagPage";
 import { ClockPage } from "./compositions/ClockPage";
 import { LetterPage } from "./compositions/LetterPage";
-import { StringPage } from "./compositions/StringPage";
+import { StringPage } from "./compositions/string/StringPage";
 
 export type PageProps = { chapter: Chapter; side: Side; number: number };
 

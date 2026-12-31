@@ -139,3 +139,39 @@
 .theme9 .stamp {
   transform: rotate(-8deg);
 }
+
+/* Threads of gold run from one cover to the other. No frame may stop them. */
+.foil-string {
+  position: absolute;
+  top: 13%;
+  width: 88%;
+  height: 50%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+.strung.side-A .foil-string {
+  left: 12%;
+}
+.strung.side-B .foil-string {
+  left: 0;
+}
+.strung .gilding {
+  border: 0;
+  justify-content: flex-end;
+  gap: 3.4cqw;
+  padding-bottom: 7cqw;
+}
+.strung .folio {
+  margin-bottom: auto;
+  padding-top: 3cqw;
+}
+.strung .stamp,
+.strung .line {
+  display: none;
+}
+.strung .title {
+  font: italic 600 14cqw/0.88 var(--serif);
+  letter-spacing: -0.035em;
+}

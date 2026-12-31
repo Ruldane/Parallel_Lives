@@ -5,6 +5,7 @@ import type { Rendered, Side, Volume } from "../../domain/types";
 import { Button } from "../../ui/Button";
 import { ChapterPage } from "../reader/ChapterPage";
 import { Coda } from "../reader/Coda";
+import { OnPaper } from "../reader/compositions/string/useRoom";
 import "./print.css";
 
 function PrintedBook({ volume }: { volume: Volume }) {
@@ -52,11 +53,13 @@ export function PrintSheet({ A, B, coda }: Props) {
     <>
       {A && B && <Chooser choice={choice} onChoose={setChoice} />}
       {createPortal(
-        <div className="print-sheet" aria-hidden="true">
-          {A && shows("A") && <PrintedBook volume={A} />}
-          {B && shows("B") && <PrintedBook volume={B} />}
-          {A && B && coda && choice === "both" && <Coda A={A} B={B} coda={coda} />}
-        </div>,
+        <OnPaper value={true}>
+          <div className="print-sheet" aria-hidden="true">
+            {A && shows("A") && <PrintedBook volume={A} />}
+            {B && shows("B") && <PrintedBook volume={B} />}
+            {A && B && coda && choice === "both" && <Coda A={A} B={B} coda={coda} />}
+          </div>
+        </OnPaper>,
         document.body,
       )}
     </>

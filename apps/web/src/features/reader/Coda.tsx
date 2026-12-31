@@ -1,6 +1,6 @@
 import type { Rendered, Side, Volume } from "../../domain/types";
 import { ClockFace } from "./compositions/ClockFace";
-import { HalfString } from "./compositions/HalfString";
+import { WholeString } from "./compositions/string/WholeString";
 import { tornEdge } from "./compositions/tear";
 import { TornHalf } from "./compositions/TornHalf";
 
@@ -36,16 +36,6 @@ function JoinedBag({ A, B }: { A: Volume; B: Volume }) {
           <TornHalf lines={tornLines(volume)} side={side} />
         </div>
       ))}
-    </div>
-  );
-}
-
-/** The whole string, seen for the first time: two keys were turning it. */
-function WholeString() {
-  return (
-    <div className="joined string-pair">
-      <HalfString side="A" pitch="un peu bas" />
-      <HalfString side="B" pitch="un peu bas" />
     </div>
   );
 }

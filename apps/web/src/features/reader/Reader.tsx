@@ -3,7 +3,6 @@ import type { Volume } from "../../domain/types";
 import { Button } from "../../ui/Button";
 import { ChapterPage } from "./ChapterPage";
 import "./pages.css";
-import "./string.css";
 import "./reader.css";
 
 type Props = {
@@ -17,7 +16,11 @@ type Props = {
 function useArrows(page: number, last: number, onTurn: (page: number) => void) {
   useEffect(() => {
     const press = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select")) return;
+      if (
+        event.target instanceof HTMLElement &&
+        event.target.closest("input, textarea, select, [role=slider]")
+      )
+        return;
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === "ArrowRight" && page < last) onTurn(page + 1);
       if (event.key === "ArrowLeft" && page > 0) onTurn(page - 1);

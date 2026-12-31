@@ -1,0 +1,179 @@
+/* A note drawn across two volumes. Alone, a page holds one key and half of the drawing. */
+.string {
+  --key: clamp(92px, 9.2vw, 132px);
+  --pin: clamp(46px, 5vw, 76px);
+  --copper: #b4581c;
+  --tall: clamp(250px, 32vw, 430px);
+  position: relative;
+}
+.page.string {
+  padding-top: 0;
+}
+.side-A .string,
+.note.end-A {
+  --near: #17324f;
+  --middle: #2f6f86;
+}
+.side-B .string,
+.note.end-B {
+  --near: #6a2418;
+  --middle: #b23a48;
+}
+.note {
+  position: relative;
+  height: var(--tall);
+}
+.page.string .note {
+  margin-inline: calc(-1 * clamp(22px, 5vw, 76px));
+}
+.threads {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: 100%;
+  fill: none;
+  stroke-width: 1.15;
+  overflow: visible;
+  cursor: pointer;
+}
+.threads path {
+  pointer-events: stroke;
+}
+.threads path:nth-of-type(4n) {
+  stroke-width: 2;
+}
+.threads .near {
+  stop-color: var(--near);
+}
+.threads .middle {
+  stop-color: var(--middle);
+}
+.threads .far {
+  stop-color: var(--copper);
+}
+.end-A > .threads {
+  left: var(--pin);
+  width: calc(100% - var(--pin) + var(--beyond, 0px));
+}
+.end-B > .threads {
+  left: calc(-1 * var(--beyond, 0px));
+  width: calc(100% - var(--pin) + var(--beyond, 0px));
+}
+/* Alone, the threads run off the paper and stop at the fold, where the other book begins. */
+.reader .string {
+  --beyond: calc(43vw - min(100vw - 2 * clamp(12px, 9vw, 180px), 860px) / 2 - 3px);
+}
+.key {
+  position: absolute;
+  top: calc(50% - var(--key) / 2);
+  width: var(--key);
+  height: var(--key);
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+.key:active {
+  cursor: grabbing;
+}
+.end-A > .key {
+  left: calc(var(--pin) - var(--key) / 2);
+}
+.end-B > .key {
+  right: calc(var(--pin) - var(--key) / 2);
+}
+.key svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.key .turning-part {
+  transform: rotate(var(--angle));
+}
+.key .shaft {
+  stroke: #1b1a22;
+  stroke-width: 7;
+}
+.key .handle {
+  fill: #d3a45f;
+  stroke: #1b1a22;
+  stroke-width: 2;
+}
+.key .ring {
+  stroke: #7d5423;
+  stroke-width: 1.6;
+}
+.key .crank {
+  stroke: #1b1a22;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.key .pin {
+  fill: #1b1a22;
+}
+.key .square {
+  fill: var(--leaf);
+}
+
+/* The title is a string too. It hangs as low as the note and straightens when the note is true. */
+.string header {
+  position: relative;
+  margin-top: calc(var(--tall) * -0.1);
+  pointer-events: none;
+}
+.page.string h2 {
+  color: var(--near);
+  font: italic 600 clamp(58px, 9vw, 124px) / 0.95 var(--serif);
+  letter-spacing: -0.03em;
+}
+.string .word {
+  display: inline-block;
+}
+.string .word > span {
+  display: inline-block;
+  transform: translateY(calc(var(--bend) * (var(--low) * 0.24em + var(--shake) * 0.09em)));
+}
+.page.string .pitch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  margin-top: clamp(28px, 3.9vw, 54px);
+  color: var(--ink);
+  font: italic 600 clamp(21px, 1.8vw, 25px) / 1.2 var(--serif);
+}
+.pitch button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--near);
+  font: inherit;
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.string .prose {
+  gap: 0;
+  margin-top: 1.7em;
+  max-width: 31em;
+  font: 500 clamp(21px, 1.62vw, 23.5px) / 1.46 var(--serif);
+}
+.string .prose > p + p {
+  text-indent: 1.7em;
+}
+.string .own-words {
+  margin: 0.75em 0 0.75em 1.7em;
+  color: var(--near);
+  font-size: 1.42em;
+}
+.page.string.end-B header {
+  text-align: right;
+}
+.end-B .pitch {
+  justify-content: flex-end;
+}
+.string-pair {
+  --tall: clamp(170px, 20vw, 250px);
+  gap: 0;
+}

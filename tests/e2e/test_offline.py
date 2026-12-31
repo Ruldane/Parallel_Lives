@@ -35,18 +35,64 @@ def test_every_story_opens_in_both_directions(visit):
             assert story["title"] in text and "{" not in text
 
 
+HEIGHTS_AT_FOLD = """svg => [...svg.querySelectorAll('path')].map(p => {
+  const points = p.getAttribute('d').slice(1).split('L')
+  return points.at(-1).split(' ')[1] })"""
+
+
 def test_one_string_joins_the_two_volumes(visit):
     page = visit(OFFLINE)
     open_story(page, "Le La du quatrième")
-    expect(page.locator(".reader .half-string")).to_have_count(1)
+    expect(page.locator(".reader").get_by_role("slider", name="Tourner la clé")).to_have_count(1)
     page.get_by_role("button", name="Ensemble").click()
     for scene in page.locator(".minute").all():
-        ends = [scene.locator(f".half-string.end-{side}") for side in ("A", "B")]
-        slack = [end.get_attribute("data-slack") for end in ends]
-        assert slack[0] == slack[1]
-        left, right = (end.locator(".wire").bounding_box() for end in ends)
+        ends = [scene.locator(f".note.end-{side} .threads") for side in ("A", "B")]
+        at_fold = [end.evaluate(HEIGHTS_AT_FOLD) for end in ends]
+        assert at_fold[0] == at_fold[1] and len(at_fold[0]) > 40
+        left, right = (end.bounding_box() for end in ends)
         assert abs(left["x"] + left["width"] - right["x"]) <= 5 and abs(left["y"] - right["y"]) < 1
-    expect(page.get_by_role("region", name="Fin commune").locator(".key")).to_have_count(2)
+    expect(page.get_by_role("region", name="Fin commune").get_by_role("slider")).to_have_count(2)
+
+
+@pytest.mark.parametrize("width", [320, 390, 861, 1440])
+def test_the_keys_stay_inside_the_screen(visit, width):
+    page = visit(OFFLINE, width=width)
+    open_story(page, "Le La du quatrième")
+    for view in ("Livre I,", "Livre II,", "Ensemble"):
+        page.get_by_role("button", name=view).click()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), view
+
+
+def test_a_turned_key_is_answered_by_the_other_one(visit):
+    page = visit(OFFLINE)
+    open_story(page, "Le La du quatrième")
+    key = page.get_by_role("slider", name="Tourner la clé")
+    key.focus()
+    for _ in range(4):
+        page.keyboard.press("ArrowUp")
+    expect(key).to_have_attribute("aria-valuetext", "la juste")
+    expect(page.get_by_text("Page 1 sur 3")).to_be_visible()
+    # Alone, the reader sees the note go flat again. Their own key has not moved.
+    expect(key).to_have_attribute("aria-valuetext", "la un peu bas")
+    expect(key).to_have_attribute("aria-valuenow", "40")
+    page.get_by_role("button", name="Ensemble").click()
+    scene = page.locator(".minute").first
+    mine, theirs = (scene.locator(f".end-{side} [role=slider]") for side in ("A", "B"))
+    mine.focus()
+    page.keyboard.press("ArrowUp")
+    expect(theirs).to_have_attribute("aria-valuenow", "-10")
+
+
+def test_the_string_moves_only_when_motion_is_welcome(visit):
+    for motion, moves in (("reduce", False), ("no-preference", True)):
+        page = visit(OFFLINE, reduced_motion=motion)
+        open_story(page, "Le La du quatrième")
+        page.wait_for_timeout(6000 if moves else 300)
+        thread = page.locator(".reader .threads path").nth(3)
+        before = thread.get_attribute("d")
+        page.get_by_role("button", name="Écouter le la").click()
+        page.wait_for_timeout(200)
+        assert (thread.get_attribute("d") != before) is moves
 
 
 @pytest.mark.parametrize("title", ["La Valse des heures", "Le Dernier Croissant", "Le La du quatrième", "Le Ruban de Bath"])
